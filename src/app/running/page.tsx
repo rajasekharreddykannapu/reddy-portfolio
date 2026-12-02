@@ -6,6 +6,8 @@ import RunningHero from "@/components/running/RunningHero";
 import Origin from "@/components/running/Origin";
 import ProgressionChart from "@/components/running/ProgressionChart";
 import JourneyCharts from "@/components/running/JourneyCharts";
+import ConsistencyHeatmap from "@/components/running/ConsistencyHeatmap";
+import PhotoJournal from "@/components/running/PhotoJournal";
 import Races from "@/components/running/Races";
 import TrainingEngine from "@/components/running/TrainingEngine";
 import MarathonPlan from "@/components/running/MarathonPlan";
@@ -48,6 +50,8 @@ export default function RunningPage() {
         <Origin />
         <ProgressionChart />
         <JourneyCharts />
+        <ConsistencyHeatmap />
+        <PhotoJournal />
         <Races />
         <TrainingEngine />
         <MarathonPlan />

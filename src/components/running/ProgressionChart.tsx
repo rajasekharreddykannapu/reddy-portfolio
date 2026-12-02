@@ -3,14 +3,13 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { progressionFallback, type ProgressionMonth } from "@/lib/running";
-import { hasRunData, monthlyDistanceKm } from "@/lib/runs";
+import { hasRunData, monthlyDistanceKm, runsOnly } from "@/lib/runs";
 import { staggerContainer, fadeUp, viewportOnce } from "@/lib/motion";
 import SectionHeading from "@/components/SectionHeading";
 
 /**
- * Monthly distance as flat column bars on a 2px baseline — no curves, no
- * gradients. The peak month carries the accent; the rest step up the neutral
- * ramp so the shape reads without colour.
+ * Monthly distance as flat column bars on a baseline.
+ * The peak month carries the accent; the rest step through neutrals.
  */
 export default function ProgressionChart() {
   const months = useMemo<ProgressionMonth[]>(() => {
@@ -23,6 +22,8 @@ export default function ProgressionChart() {
 
   const peak = months.reduce((a, b) => (a.km >= b.km ? a : b));
   const total = months.reduce((s, m) => s + m.km, 0);
+  // Prefer exact Strava metres over the sum of rounded monthly bars.
+  const exactTotal = Math.round(runsOnly.reduce((s, r) => s + r.distance, 0) / 1000);
   const max = Math.max(...months.map((m) => m.km), 1);
 
   // Bars below the peak step through the ramp by relative size.
@@ -37,23 +38,25 @@ export default function ProgressionChart() {
   return (
     <motion.section
       id="arc"
-      className="mx-auto max-w-[1240px] px-10 max-sm:px-5"
+      className="container-page"
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
       variants={staggerContainer}
     >
-      <div className="grid grid-cols-[220px_1fr] gap-10 border-b-2 border-border py-18 max-[900px]:grid-cols-1">
+      <div className="grid grid-cols-[220px_1fr] gap-10 border-b border-border py-18 max-[900px]:grid-cols-1">
         <div>
           <SectionHeading
             index="02"
-            intro="April fell to 30 km. August finished at 203. The distance between those two numbers is the story."
+            intro="April fell to 30 km. August peaked at 203. November closed the first full marathon month — the arc is still climbing."
           >
             The distance arc
           </SectionHeading>
-          <div className="mt-7 border-t-2 border-border pt-4">
-            <p className="metric text-[2.875rem] leading-none">{total}</p>
-            <p className="mt-1.5 text-[13px] text-neutral-700">
+          <div className="mt-7 border-t border-border pt-4">
+            <p className="metric text-[2.875rem] leading-none text-foreground">
+              {hasRunData ? exactTotal : total}
+            </p>
+            <p className="mt-1.5 text-[13px] text-muted">
               km across {months.length} months
             </p>
             <p className="mt-2.5 text-xs font-bold uppercase tracking-[0.12em] text-accent">
@@ -66,7 +69,7 @@ export default function ProgressionChart() {
           <div
             role="img"
             aria-label={`Monthly running distance, peaking at ${peak.km} km in ${peak.label}`}
-            className="grid h-75 items-end gap-0.5 border-b-2 border-foreground"
+            className="grid h-75 items-end gap-0.5 border-b border-foreground"
             style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}
           >
             {months.map((m) => (

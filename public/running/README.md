@@ -25,3 +25,14 @@ Photos attach to any run on the `/running` page.
 
 Keep images reasonably sized (long edge ~1600px) — they're served as-is (the site
 uses `images.unoptimized`).
+
+## Pull photos from Strava (optional)
+
+If you have the same Strava API env vars used by `npm run strava:sync`:
+
+```bash
+node scripts/fetch-strava-photos.mjs
+```
+
+That downloads activity photos into `public/running/photos/` and merges them into
+`src/data/run-photos.json` (existing manual entries are preserved).

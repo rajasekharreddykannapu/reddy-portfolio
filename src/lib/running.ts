@@ -14,30 +14,30 @@ export const runningProfile = {
   kicker: "The running journey",
   headline: "From one hard loop to marathon distance.",
   intro:
-    "Twelve months ago one park lap left me walking. By June a sub-2 half — by August, 1:49 at NMDC — then a 47:10 10K at Run for Nature. No coach, just sunrise miles logged on Strava.",
+    "Twelve months ago one park lap left me walking. By June a sub-2 half, August 1:49 at NMDC, a 47:10 10K at Run for Nature, 1:44 at Vedanta Delhi — then 4:14 for a first full at Hyderabad Hitec. No coach, just sunrise miles logged on Strava.",
   stravaUrl: "https://www.strava.com/athletes/202080481",
   since: "Logging since Jan 2026",
   /** Strava activity id for hero route art when runs.json is populated. */
-  heroRunId: "20054628774",
+  heroRunId: "20811748125",
 };
 
 export type RunStat = { value: string; label: string; hint?: string };
 
 // Fallback only — the hero prefers live totals from runs.json (see headlineStats).
 export const runStats: RunStat[] = [
-  { value: "683 km", label: "Distance run", hint: "Across 88 runs" },
-  { value: "88", label: "Runs logged", hint: "80 different days out" },
-  { value: "76 h", label: "Time on feet", hint: "~26 km every week" },
-  { value: "4,255 m", label: "Elevation climbed", hint: "≈ half of Everest" },
+  { value: "1409 km", label: "Distance run", hint: "Across 156 runs" },
+  { value: "156", label: "Runs logged", hint: "146 different days out" },
+  { value: "160 h", label: "Time on feet", hint: "~33 km every week" },
+  { value: "9,406 m", label: "Elevation climbed", hint: "≈ half of Everest" },
 ];
 
 export type RunRecord = { value: string; label: string; note: string };
 
 export const records: RunRecord[] = [
-  { value: "1:49:01", label: "Half marathon", note: "NMDC Hyderabad · 30 Aug 2026" },
+  { value: "4:14:27", label: "Marathon", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
+  { value: "1:44:13", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026" },
   { value: "47:10", label: "10K", note: "Run for Nature · 6 Sep 2026" },
-  { value: "22.4 km", label: "Longest run", note: "Sunday long run · 23 Aug 2026" },
-  { value: "4:43 /km", label: "10K race pace", note: "Run for Nature · 6 Sep 2026" },
+  { value: "42.5 km", label: "Longest run", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
 ];
 
 // ── Origin chapter (day zero → first double digits) ─────────────────────────
@@ -180,7 +180,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     date: "30 Aug 2026",
-    kind: "present",
+    kind: "race",
     title: "NMDC half — sub-1:50",
     detail:
       "Chip time 1:49:01 at the 15th NMDC Hyderabad Half Marathon. Ten minutes faster than the first half in June — the season goal landed on race morning.",
@@ -191,8 +191,32 @@ export const timeline: TimelineEntry[] = [
     kind: "race",
     title: "Run for Nature — 10K PB",
     detail:
-      "A new 10K personal best at 47:10 — four minutes faster than City Slam. The race that proved the half base had speed left in it.",
+      "A new 10K personal best at 47:10 — four minutes faster than City Slam. The race that proved the half base still had speed left.",
     stat: "10K · 47:10 PB",
+  },
+  {
+    date: "27 Sep 2026",
+    kind: "race",
+    title: "Federal Bank Soldierathon half",
+    detail:
+      "21.1 km in 1:46:12 — faster than the NMDC chip, another data point that the engine was still climbing into autumn.",
+    stat: "21.1 km · 1:46:12",
+  },
+  {
+    date: "18 Oct 2026",
+    kind: "race",
+    title: "Vedanta Delhi — half PB",
+    detail:
+      "Vedanta Delhi Half Marathon: 1:44:13 on Strava (21.4 km at 4:52/km). New half personal best — clearer and faster than NMDC.",
+    stat: "21.4 km · 1:44:13",
+  },
+  {
+    date: "1 Nov 2026",
+    kind: "present",
+    title: "First full marathon — Hitec",
+    detail:
+      "Hyderabad Hitec Marathon: 42.5 km in 4:14:27. From park-loop walks in January to marathon distance before the year was out.",
+    stat: "42.5 km · 4:14:27",
   },
 ];
 
@@ -205,14 +229,16 @@ export type ProgressionMonth = {
 };
 
 export const progressionFallback: ProgressionMonth[] = [
-  { key: "2026-01", label: "Jan '26", km: 12, longestKm: 5 },
-  { key: "2026-02", label: "Feb '26", km: 78, longestKm: 14.5 },
-  { key: "2026-03", label: "Mar '26", km: 95, longestKm: 12 },
-  { key: "2026-04", label: "Apr '26", km: 88, longestKm: 12 },
-  { key: "2026-05", label: "May '26", km: 110, longestKm: 16.1 },
-  { key: "2026-06", label: "Jun '26", km: 105, longestKm: 21.1 },
-  { key: "2026-07", label: "Jul '26", km: 150, longestKm: 19 },
-  { key: "2026-08", label: "Aug '26", km: 45, longestKm: 21.3 },
+  { key: "2026-02", label: "Feb '26", km: 116, longestKm: 14.5 },
+  { key: "2026-03", label: "Mar '26", km: 101, longestKm: 12 },
+  { key: "2026-04", label: "Apr '26", km: 30, longestKm: 12 },
+  { key: "2026-05", label: "May '26", km: 89, longestKm: 16.1 },
+  { key: "2026-06", label: "Jun '26", km: 138, longestKm: 21.1 },
+  { key: "2026-07", label: "Jul '26", km: 187, longestKm: 19 },
+  { key: "2026-08", label: "Aug '26", km: 203, longestKm: 22.4 },
+  { key: "2026-09", label: "Sep '26", km: 196, longestKm: 25.3 },
+  { key: "2026-10", label: "Oct '26", km: 166, longestKm: 32.9 },
+  { key: "2026-11", label: "Nov '26", km: 184, longestKm: 42.5 },
 ];
 
 // ── Races ───────────────────────────────────────────────────────────────────
@@ -228,17 +254,14 @@ export type Race = {
   story?: string;
   /** Optional Strava activity id to pull a route map when available. */
   runId?: string;
+  /** Official chip time when it differs from the Strava moving time. */
+  chipTime?: string;
   /** Override cover image in public/running/photos/ */
   coverPhoto?: string;
   /** Editorial photos when Strava id is not synced yet (or as override). */
   photos?: string[];
   /** Official chip-time / results page when available. */
   resultUrl?: string;
-  /**
-   * Official chip / gun time when it differs from Strava moving time.
-   * Display this as the race PB; keep Strava duration as moving time.
-   */
-  chipTime?: string;
   /** External event photo gallery (e.g. Memzo finish-line album). */
   eventGallery?: {
     url: string;
@@ -303,10 +326,10 @@ export const races: Race[] = [
     name: "NMDC Hyderabad Half Marathon",
     distance: "Half marathon",
     time: "1:49:01",
-    note: "Half marathon PB · sub-1:50",
-    featured: true,
+    note: "Sub-1:50 breakthrough",
+    spotlight: true,
     story:
-      "Ten minutes off the first half — 1:49:01 in humid Hyderabad air. The sub-1:50 goal from the season plan, crossed at the 15th edition start line.",
+      "Ten minutes off the first half — 1:49:01 chip in humid Hyderabad air. The sub-1:50 goal from the season plan, crossed at the 15th edition start line.",
     runId: "19956634788",
     chipTime: "1:49:01",
     coverPhoto: "nmdc-finish.jpg",
@@ -327,11 +350,61 @@ export const races: Race[] = [
     distance: "10K",
     time: "47:10",
     note: "10K PB · sub-48",
-    spotlight: true,
     story:
-      "Four minutes off City Slam — 47:10 at 4:43/km. The first sub-48 10K, and proof the half training had turned into real race-day speed.",
+      "Four minutes off City Slam — 47:10 chip at 4:43/km. The first sub-48 10K, and proof the half training had turned into real race-day speed.",
     runId: "20054628774",
     chipTime: "47:10",
+  },
+  {
+    date: "27 Sep 2026",
+    name: "Federal Bank Soldierathon",
+    distance: "Half marathon",
+    time: "1:46:12",
+    note: "Faster than NMDC chip",
+    story:
+      "21.1 km in 1:46:12 on Strava — another autumn half that sat under the NMDC chip and kept the PB hunt honest.",
+    runId: "20344850070",
+  },
+  {
+    date: "18 Oct 2026",
+    name: "Vedanta Delhi Half Marathon",
+    distance: "Half marathon",
+    time: "1:44:13",
+    note: "Half marathon PB",
+    story:
+      "1:44:13 on Strava for 21.4 km at 4:52/km — new half personal best in Delhi, five minutes under the NMDC chip.",
+    runId: "20628727991",
+  },
+  {
+    date: "25 Oct 2026",
+    name: "Times Internet Half Marathon",
+    distance: "Half marathon",
+    time: "2:37:23",
+    note: "Easy effort · tune-up",
+    story:
+      "Logged as a controlled 21.4 km at 7:21/km — volume and legs for Hitec, not a time trial.",
+    runId: "20720045223",
+  },
+  {
+    date: "1 Nov 2026",
+    name: "Hyderabad Hitec Marathon",
+    distance: "Full marathon",
+    time: "4:14:27",
+    note: "First full marathon",
+    featured: true,
+    story:
+      "42.5 km in 4:14:27 on Strava — first full marathon. From a body that couldn't finish a park loop in January to 42K before the year was out.",
+    runId: "20811748125",
+  },
+  {
+    date: "22 Nov 2026",
+    name: "IIT Hyderabad Half Marathon",
+    distance: "Half marathon",
+    time: "1:48:54",
+    note: "Post-marathon half",
+    story:
+      "21.1 km in 1:48:54 — back on a half course two weeks after Hitec, holding form while the marathon legs recovered.",
+    runId: "21078313214",
   },
 ];
 
@@ -344,12 +417,14 @@ export const runDisplayNames: Record<string, string> = {
   "20054628774": "Run for Nature 2026",
   "20055111169": "Run for Nature — cooldown",
   "19956634788": "NMDC Hyderabad Half Marathon",
+  "20628727991": "Vedanta Delhi Half Marathon",
+  "20811748125": "Hyderabad Hitec Marathon",
+  "20344850070": "Federal Bank Soldierathon",
+  "20720045223": "Times Internet Half Marathon",
+  "21078313214": "IIT Hyderabad Half Marathon",
 };
 
-/**
- * Soft-hide from the default archive preview (still available when expanded,
- * or filtered entirely from the log). Cool-down / duplicate race-day activities.
- */
+/** Soft-hide cooldown / duplicate race-day activities from the default archive. */
 export const archiveHiddenRunIds = new Set(["20055111169"]);
 
 export function raceForRunId(runId: string | undefined) {
@@ -364,6 +439,16 @@ export function chipTimeForRunId(runId: string | undefined): string | undefined 
 export function displayNameForRun(runId: string, fallback: string): string {
   return runDisplayNames[runId] ?? fallback;
 }
+
+/** Featured video card in the training chapter. */
+export const videoSpotlight = {
+  runId: "19858726882",
+  title: "Sunday long run",
+  date: "23 Aug 2026",
+  stat: "22.4 km · 2:26:59",
+  story:
+    "A humid Hyderabad morning, easy effort, and a new longest run — captured in a short recap from the road.",
+};
 
 /** Official results link keyed by Strava activity id. */
 export function resultUrlForRunId(runId: string | undefined): string | undefined {
@@ -426,8 +511,22 @@ export const engineBeats: EngineBeat[] = [
     date: "6 Sep 2026",
     title: "Run for Nature 10K",
     detail:
-      "47:10 — a new 10K PB at 4:43/km. Four minutes faster than City Slam, and the first time under 48.",
+      "47:10 chip — a new 10K PB at 4:43/km. Four minutes faster than City Slam, and the first time under 48.",
     stat: "47:10 · 4:43/km",
+  },
+  {
+    date: "18 Oct 2026",
+    title: "Vedanta Delhi half",
+    detail:
+      "1:44:13 on Strava — new half PB at 4:52/km, five minutes under the NMDC chip.",
+    stat: "1:44:13 · 4:52/km",
+  },
+  {
+    date: "1 Nov 2026",
+    title: "Hitec full marathon",
+    detail:
+      "42.5 km in 4:14:27 — first full marathon, logged end-to-end on Strava.",
+    stat: "42.5 km · 4:14:27",
   },
 ];
 
@@ -444,6 +543,15 @@ export type FeaturedRunHighlight = {
 
 export const featuredRunHighlights: FeaturedRunHighlight[] = [
   {
+    title: "Hyderabad City Slam",
+    date: "24 May 2026",
+    distance: "10.0 km",
+    finishTime: "51:11",
+    pace: "5:03",
+    note: "10K PB",
+    runId: "18628386726",
+  },
+  {
     title: "Telangana Run",
     date: "7 Jun 2026",
     distance: "21.1 km",
@@ -452,12 +560,28 @@ export const featuredRunHighlights: FeaturedRunHighlight[] = [
     runId: "18817317833",
   },
   {
+    title: "NMDC dry run",
+    date: "2 Aug 2026",
+    distance: "21.3 km",
+    note: "Longest · 254 m ↑",
+    runId: "19563722110",
+  },
+  {
+    title: "Hyderabad Monsoon Run",
+    date: "16 Aug 2026",
+    distance: "16.4 km",
+    finishTime: "1:22:35",
+    pace: "5:03",
+    note: "16K at 10K pace",
+    runId: "19762807960",
+  },
+  {
     title: "Sunday long run",
     date: "23 Aug 2026",
     distance: "22.4 km",
     finishTime: "2:26:59",
     pace: "6:34",
-    note: "Longest · base",
+    note: "Longest · video",
     runId: "19858726882",
   },
   {
@@ -466,17 +590,26 @@ export const featuredRunHighlights: FeaturedRunHighlight[] = [
     distance: "21.1 km",
     finishTime: "1:49:01",
     pace: "5:10",
-    note: "Half PB · sub-1:50",
+    note: "Sub-1:50 breakthrough",
     runId: "19956634788",
   },
   {
-    title: "Run for Nature 2026",
-    date: "6 Sep 2026",
-    distance: "10.0 km",
-    finishTime: "47:10",
-    pace: "4:43",
-    note: "10K PB",
-    runId: "20054628774",
+    title: "Vedanta Delhi Half",
+    date: "18 Oct 2026",
+    distance: "21.4 km",
+    finishTime: "1:44:13",
+    pace: "4:52",
+    note: "Half marathon PB",
+    runId: "20628727991",
+  },
+  {
+    title: "Hyderabad Hitec Marathon",
+    date: "1 Nov 2026",
+    distance: "42.5 km",
+    finishTime: "4:14:27",
+    pace: "5:59",
+    note: "First full marathon",
+    runId: "20811748125",
   },
 ];
 
@@ -487,45 +620,13 @@ export const heroRouteSilhouette = {
 };
 
 // ── Shoe rotation ───────────────────────────────────────────────────────────
-export type Gear = {
-  name: string;
-  model: string;
-  /** Fallback km when Strava gear ids have no matches. */
-  km: number;
-  role: string;
-  /** Strava gear id(s) — with or without leading `g`. */
-  gearIds: string[];
-};
+export type Gear = { name: string; model: string; km: number; role: string };
 
 export const gear: Gear[] = [
-  {
-    name: "Daily trainer",
-    model: "ASICS Gel-Nimbus 27",
-    km: 304,
-    role: "Long runs & most weekly miles",
-    gearIds: ["31577296", "g31577296"],
-  },
-  {
-    name: "Race day",
-    model: "ASICS Novablast 5",
-    km: 59,
-    role: "Half marathons & fast efforts",
-    gearIds: ["31160220", "g31160220"],
-  },
-  {
-    name: "College shoe",
-    model: "Adidas Duramo SL",
-    km: 52,
-    role: "Easy and recovery days",
-    gearIds: ["31050860", "g31050860"],
-  },
-  {
-    name: "Barefoot",
-    model: "No shoes",
-    km: 19,
-    role: "Hikes & giri pradakshina",
-    gearIds: ["29723521", "g29723521"],
-  },
+  { name: "Daily trainer", model: "ASICS Gel-Nimbus 27", km: 304, role: "Long runs & most weekly miles" },
+  { name: "Race day", model: "ASICS Novablast 5", km: 59, role: "Half marathons & fast efforts" },
+  { name: "College shoe", model: "Adidas Duramo SL", km: 52, role: "Easy and recovery days" },
+  { name: "Barefoot", model: "No shoes", km: 19, role: "Hikes & giri pradakshina" },
 ];
 
 // ── Season roadmap ──────────────────────────────────────────────────────────
@@ -545,37 +646,12 @@ export type UpcomingEvent = {
 
 export const upcoming: UpcomingEvent[] = [
   {
-    date: "18 Oct 2026",
-    name: "Vedanta Delhi Half Marathon",
-    distance: "Half marathon",
-    location: "New Delhi",
-    status: "registered",
-    chapter: "next",
-    goalTime: "Sub-1:50",
-    url: "https://vedantadelhihalfmarathon.procam.in/",
-  },
-  {
-    date: "1 Nov 2026",
-    name: "Hyderabad Hitech Marathon",
-    distance: "Full marathon",
-    location: "Hyderabad",
-    status: "registered",
-    chapter: "peak",
-    note: "First full marathon — finish and learn. TMM is the time-goal race.",
-    prep: [
-      "Treat as debut, not an all-out PB attempt",
-      "Practice race-day fueling for Mumbai",
-      "Recover honestly in the week after",
-    ],
-    url: "https://hyderabadhitecmarathon.com/",
-  },
-  {
     date: "20 Dec 2026",
     name: "Tata Steel Kolkata 25K",
     distance: "25 km",
     location: "Kolkata",
     status: "registered",
-    chapter: "close",
+    chapter: "next",
     url: "https://tatasteelworld25k.procam.in/",
   },
   {
@@ -584,9 +660,9 @@ export const upcoming: UpcomingEvent[] = [
     distance: "Full marathon",
     location: "Mumbai",
     status: "registered",
-    chapter: "close",
+    chapter: "peak",
     goalTime: "Sub-3:30",
-    note: "A-race — 19-week plan ends here.",
+    note: "A-race — build on the Hitec debut.",
     url: "https://tatamumbaimarathon.procam.in/",
   },
 ];
@@ -597,14 +673,14 @@ export const goals: Goal[] = [
   {
     title: "Tata Mumbai Marathon under 3:30",
     detail:
-      "A-race on 17 Jan 2027. Target ~4:58/km after Hitech as the debut full and a December 25K tune-up.",
+      "A-race on 17 Jan 2027. Hitec debut was 4:14:27 — December 25K tune-up, then chase ~4:58/km in Mumbai.",
   },
   {
-    title: "First full marathon — finish",
-    detail: "Hitech on 1 Nov is marathon #1: finish strong, learn fueling, don’t empty the tank.",
+    title: "Half marathon under 1:40",
+    detail: "Vedanta landed at 1:44:13 — next cut is holding that shape and shaving toward 1:40.",
   },
   {
-    title: "Half marathon under 1:45",
-    detail: "NMDC landed at 1:49 — October halves and plan quality work should carve toward 1:45.",
+    title: "Run every week, all year",
+    detail: "Consistency over heroics — keep the weekly habit through the Mumbai block.",
   },
 ];

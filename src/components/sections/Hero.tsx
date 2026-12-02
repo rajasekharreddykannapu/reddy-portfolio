@@ -1,80 +1,78 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { profile, stats } from "@/lib/resume";
+import { profile } from "@/lib/resume";
 import { staggerContainer, fadeUp } from "@/lib/motion";
-import Counter from "@/components/Counter";
+import VoiceWaveform from "@/components/VoiceWaveform";
 
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-[1240px] px-10 max-sm:px-5">
-      <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-        <div className="border-b-2 border-border pt-22 pb-14">
+    <section id="top" className="container-page pt-[calc(var(--nav-offset)+2rem)] pb-10 sm:pb-14">
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={staggerContainer}
+        className="relative overflow-hidden rounded-[1.5rem] border border-border bg-surface px-6 py-10 sm:px-10 sm:py-14"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 55% at 85% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 90%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 50%)",
+          }}
+        />
+
+        <div className="relative">
+          <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
+            <span className="kicker">{profile.location}</span>
+            <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+            <span className="kicker text-accent">{profile.designation}</span>
+          </motion.div>
+
           <motion.p
             variants={fadeUp}
-            className="kicker flex items-center gap-2.5 text-neutral-700"
-          >
-            <span aria-hidden className="inline-block h-0.5 w-7 bg-accent" />
-            {profile.location}
-          </motion.p>
-          <motion.h1
-            variants={fadeUp}
-            className="mt-7 max-w-[15ch] text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.92]"
+            className="mt-6 font-mono text-xs tracking-[0.08em] text-muted uppercase"
           >
             {profile.name}
+          </motion.p>
+
+          <motion.h1
+            variants={fadeUp}
+            className="mt-4 max-w-[16ch] text-[clamp(2.4rem,7vw,5.25rem)] leading-[0.95] tracking-[-0.04em]"
+          >
+            {profile.headline}
           </motion.h1>
+
           <motion.div
             variants={fadeUp}
-            className="mt-10 grid grid-cols-2 items-end gap-10 max-[860px]:grid-cols-1"
+            className="mt-8 grid max-w-3xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end"
           >
             <div>
-              <p className="text-[clamp(1.25rem,2.4vw,1.75rem)] font-extrabold tracking-[-0.01em] text-accent-700">
-                {profile.title}
-              </p>
-              <p className="mt-4 max-w-[46ch] text-lg leading-[1.55] text-neutral-800">
+              <p className="text-lg font-medium text-accent">{profile.title}</p>
+              <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted sm:text-lg">
                 {profile.valueProp}
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a href="#experience" className="btn-primary">
-                View experience
-              </a>
-              <a href="/learning" className="btn-ghost">
-                Field notes
-              </a>
-              <a href="#contact" className="btn-ghost border-transparent">
-                Get in touch
-              </a>
-            </div>
+            <VoiceWaveform className="mb-1 hidden sm:flex" />
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-3">
+            <a href="#work" className="btn-primary">
+              Selected work
+            </a>
+            <a href="/running" className="btn-ghost">
+              Running journal
+            </a>
+            <a href="#contact" className="btn-ghost">
+              Contact
+            </a>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-8 sm:hidden">
+            <VoiceWaveform />
           </motion.div>
         </div>
-
-        {/* Stat row — cells divided by 2px vertical rules; last figure in the accent. */}
-        <motion.dl
-          variants={fadeUp}
-          className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-b-2 border-border"
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`py-8 ${i === 0 ? "pr-8" : "px-8"} ${
-                i === stats.length - 1 ? "" : "border-r-2 border-border"
-              }`}
-            >
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span
-                  className={`metric block text-[clamp(2.5rem,5vw,4rem)] leading-none ${
-                    i === stats.length - 1 ? "text-accent" : "text-foreground"
-                  }`}
-                >
-                  <Counter value={stat.value} />
-                </span>
-                <span className="kicker mt-2.5 block">{stat.label}</span>
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
       </motion.div>
     </section>
   );

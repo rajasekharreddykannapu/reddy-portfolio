@@ -33,7 +33,7 @@ export default function RunVideo({ video, title, aspect = "short" }: RunVideoPro
         href={video.watchUrl}
         target="_blank"
         rel="noreferrer"
-        className="link-line mt-2.5 inline-block text-[13px] font-bold uppercase tracking-[0.08em] text-accent-700"
+        className="link-line mt-2.5 inline-block text-[13px] font-bold uppercase tracking-[0.08em] text-accent"
       >
         Watch on YouTube
       </a>

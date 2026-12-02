@@ -39,7 +39,7 @@ export default function RunLog() {
       rule={false}
     >
       {!hasRunData ? (
-        <div className="border-2 border-border px-6 py-14">
+        <div className="border border-border px-6 py-14">
           <p className="kicker">Archive awaiting Strava sync</p>
           <a
             href={runningProfile.stravaUrl}
@@ -52,7 +52,7 @@ export default function RunLog() {
         </div>
       ) : !open ? (
         <motion.div variants={fadeUp}>
-          <div className="border-t-2 border-foreground">
+          <div className="border-t border-foreground">
             {preview.map((run) => (
               <RunCard key={run.id} run={run} />
             ))}
@@ -68,7 +68,7 @@ export default function RunLog() {
         <motion.div variants={fadeUp} className="grid gap-10">
           {months.map((month) => (
             <div key={month.key}>
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground pb-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-foreground pb-2.5">
                 <h3 className="text-[1.1875rem]">{month.label}</h3>
                 <p className="kicker">
                   <span className="text-accent">{month.count}</span>{" "}

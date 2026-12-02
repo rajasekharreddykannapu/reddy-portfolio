@@ -13,9 +13,9 @@ const stats = [
 
 export default function LearningHero() {
   return (
-    <section id="top" className="mx-auto max-w-[1240px] px-10 max-sm:px-5">
+    <section id="top" className="container-page pt-[calc(var(--nav-offset)+1.5rem)]">
       <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-        <div className="border-b-2 border-border pt-20 pb-12">
+        <div className="border-b border-border pb-12">
           <motion.p variants={fadeUp} className="kicker flex items-center gap-2.5">
             <span aria-hidden className="inline-block h-0.5 w-7 bg-accent" />
             {learningProfile.kicker}
@@ -28,7 +28,7 @@ export default function LearningHero() {
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-[58ch] text-[1.1875rem] leading-[1.55] text-neutral-800"
+            className="mt-6 max-w-[58ch] text-[1.1875rem] leading-[1.55] text-muted"
           >
             {learningProfile.intro}
           </motion.p>
@@ -45,13 +45,13 @@ export default function LearningHero() {
         {/* Stat row — cells divided by 2px vertical rules; last figure in the accent. */}
         <motion.dl
           variants={fadeUp}
-          className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-b-2 border-border"
+          className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-b border-border"
         >
           {stats.map((stat, i) => (
             <div
               key={stat.label}
               className={`py-7.5 ${i === 0 ? "pr-7" : "px-7"} ${
-                i === stats.length - 1 ? "" : "border-r-2 border-border"
+                i === stats.length - 1 ? "" : "border-r border-border"
               }`}
             >
               <dt className="sr-only">{stat.label}</dt>

@@ -4,35 +4,20 @@ export const siteUrl = "https://krajasekharreddy.com";
 
 export const siteName = profile.name;
 
-export const defaultTitle = `${profile.name} — ${profile.title}`;
+export const defaultTitle = `${profile.name} — ${profile.designation}`;
 
 export const titleTemplate = `%s · ${profile.name}`;
 
 export const homeDescription =
-  "Principal Engineering Manager building production AI agents (voice, chat, and omnichannel) · .NET 8, TypeScript, LLMs · scaled Kenyt.AI to 1000+ customers · Hyderabad, India";
-
-export const homeKeywords = [
-  "Engineering Manager",
-  "AI Engineering Leader",
-  "Conversational AI",
-  "Voice AI",
-  "LLM",
-  "Prompt Engineering",
-  "AI Agents",
-  "Distributed Systems",
-  "Microservices",
-  ".NET",
-  "TypeScript",
-  "Kannapu Rajasekhar Reddy",
-];
+  "Principal Engineering Manager · AI Builder · Endurance Runner. Building intelligent systems at Kenyt.AI and going the extra mile on the road.";
 
 export const runningDescription =
-  "Sub-3:30 Tata Mumbai Marathon plan, 47:10 10K PB, 1:49 half — the running journey of Kannapu Rajasekhar Reddy.";
+  "1:44 half PB, 4:14 first full marathon, live Strava stats — the running journey of Kannapu Rajasekhar Reddy.";
 
 export const learningDescription =
   "Daily reading OS for .NET, Azure, Angular, Elastic, and AI product engineering — field notes from the desk.";
 
-export const sameAs = [profile.linkedin, profile.github].filter(
+export const sameAs = [profile.linkedin, profile.github, profile.instagram].filter(
   (url): url is string => Boolean(url),
 );
 
@@ -40,7 +25,7 @@ export const defaultOgImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${profile.name} — ${profile.title}`,
+  alt: `${profile.name} — ${profile.designation}`,
 };
 
 export const runningOgImage = {
@@ -68,6 +53,7 @@ export function personJsonLd() {
       "@type": "Organization",
       name: "Kenyt.AI",
     },
+    description: homeDescription,
   };
 }
 

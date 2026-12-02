@@ -20,7 +20,7 @@ function EventLink({ event, onAccent = false }: { event: UpcomingEvent; onAccent
         href={event.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-6 inline-block bg-white px-4.5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-accent-700 transition-colors hover:bg-accent-200"
+        className="mt-6 inline-block bg-white px-4.5 py-3 text-sm font-bold uppercase tracking-[0.06em] text-accent transition-colors hover:bg-accent-200"
       >
         Event page
       </a>
@@ -60,7 +60,7 @@ export default function Upcoming() {
           <motion.article
             key={event.name}
             variants={fadeUp}
-            className="border-t-2 border-foreground pt-5.5"
+            className="border-t border-foreground pt-5.5"
           >
             <span className="tag tag-accent">{chapterLabel.next}</span>
             <h3 className="mt-3.5 text-[1.625rem]">{event.name}</h3>
@@ -72,7 +72,7 @@ export default function Upcoming() {
         ))}
 
         {build.length > 0 && (
-          <motion.div variants={fadeUp} className="border-t-2 border-border pt-5.5">
+          <motion.div variants={fadeUp} className="border-t border-border pt-5.5">
             <p className="kicker">{chapterLabel.build}</p>
             <ul className="mt-3 grid gap-5">
               {build.map((event) => (
@@ -120,7 +120,7 @@ export default function Upcoming() {
         )}
 
         {close.length > 0 && (
-          <motion.div variants={fadeUp} className="border-t-2 border-border pt-5.5">
+          <motion.div variants={fadeUp} className="border-t border-border pt-5.5">
             <p className="kicker">{chapterLabel.close}</p>
             <ul className="rule-grid mt-4 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
               {close.map((event) => (
@@ -136,12 +136,12 @@ export default function Upcoming() {
         )}
 
         <motion.div variants={fadeUp}>
-          <h3 className="border-b-2 border-border pb-2.5 text-[1.1875rem]">Standing targets</h3>
+          <h3 className="border-b border-border pb-2.5 text-[1.1875rem]">Standing targets</h3>
           <div className="rule-grid mt-5 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
             {goals.map((goal) => (
               <article key={goal.title} className="p-5.5">
                 <h4 className="text-lg">{goal.title}</h4>
-                <p className="mt-2.5 text-[15px] leading-[1.5] text-neutral-800">{goal.detail}</p>
+                <p className="mt-2.5 text-[15px] leading-[1.5] text-muted">{goal.detail}</p>
               </article>
             ))}
           </div>

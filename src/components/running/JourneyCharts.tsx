@@ -26,7 +26,7 @@ function ChartBlock({
 }) {
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-4 border-b-2 border-border pb-2.5">
+      <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2.5">
         <h3 className="text-[1.1875rem]">{title}</h3>
         <span className={accentKicker ? "tag tag-accent" : "tag tag-outline"}>{kicker}</span>
       </div>
@@ -81,7 +81,7 @@ function ColumnBars({
     <>
       <div
         className={`grid items-end gap-1.5 ${height} ${
-          baseline ? "border-b-2 border-foreground" : ""
+          baseline ? "border-b border-foreground" : ""
         }`}
         style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}
       >
@@ -152,52 +152,48 @@ export default function JourneyCharts() {
     weeks.length > 0 ? (weeks.reduce((s, w) => s + w.days, 0) / weeks.length).toFixed(1) : null;
 
   // Pace: faster = longer bar, floored at 25% so the slowest month stays visible.
-  const paceRows = useMemo(() => {
-    const fastest = Math.min(...paceMonths.map((m) => m.paceSec));
-    const slowest = Math.max(...paceMonths.map((m) => m.paceSec));
-    const span = Math.max(slowest - fastest, 1);
-    return paceMonths.map((m) => ({
-      key: m.key,
-      label: m.label,
-      valueLabel: m.pace,
-      best: m.paceSec === fastest,
-      fill: 25 + ((slowest - m.paceSec) / span) * 75,
-    }));
-  }, [paceMonths]);
+  const fastest = Math.min(...paceMonths.map((m) => m.paceSec));
+  const slowest = Math.max(...paceMonths.map((m) => m.paceSec));
+  const paceSpan = Math.max(slowest - fastest, 1);
+  const paceRows = paceMonths.map((m) => ({
+    key: m.key,
+    label: m.label,
+    valueLabel: m.pace,
+    best: m.paceSec === fastest,
+    fill: 25 + ((slowest - m.paceSec) / paceSpan) * 75,
+  }));
 
-  const weekBars = useMemo(() => {
-    if (weeks.length === 0) return null;
-    const max = Math.max(...weeks.map((w) => w.days), 1);
-    return weeks.map((w) => ({
-      key: w.key,
-      label: w.label.replace(/^W0?/, "W"),
-      valueLabel: String(w.days),
-      peak: w.days === max,
-      fill: Math.max(4, (w.days / max) * 100),
-    }));
-  }, [weeks]);
+  const weekMax = weeks.length > 0 ? Math.max(...weeks.map((w) => w.days), 1) : 1;
+  const weekBars =
+    weeks.length === 0
+      ? null
+      : weeks.map((w) => ({
+          key: w.key,
+          label: w.label.replace(/^W0?/, "W"),
+          valueLabel: String(w.days),
+          peak: w.days === weekMax,
+          fill: Math.max(4, (w.days / weekMax) * 100),
+        }));
 
-  const longestBars = useMemo(() => {
-    const max = Math.max(...longest.map((p) => p.km), 1);
-    return longest.map((p) => ({
-      key: p.date,
-      label: p.label,
-      valueLabel: String(p.km),
-      peak: p.km === max,
-      fill: Math.max(4, (p.km / max) * 100),
-    }));
-  }, [longest]);
+  const longestMax = Math.max(...longest.map((p) => p.km), 1);
+  const longestBars = longest.map((p) => ({
+    key: p.date,
+    label: p.label,
+    valueLabel: String(p.km),
+    peak: p.km === longestMax,
+    fill: Math.max(4, (p.km / longestMax) * 100),
+  }));
 
   return (
     <motion.section
       id="charts"
-      className="mx-auto max-w-[1240px] px-10 max-sm:px-5"
+      className="container-page"
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
       variants={staggerContainer}
     >
-      <div className="grid grid-cols-[220px_1fr] gap-10 border-b-2 border-border py-18 max-[900px]:grid-cols-1">
+      <div className="grid grid-cols-[220px_1fr] gap-10 border-b border-border py-18 max-[900px]:grid-cols-1">
         <SectionHeading
           index="03"
           intro="Three curves running under the mileage: median pace, days out per week, and how far the longest run reached."

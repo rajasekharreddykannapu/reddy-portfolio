@@ -8,7 +8,6 @@ import { staggerContainer, fadeUp, viewportOnce } from "@/lib/motion";
 import SectionHeading from "@/components/SectionHeading";
 import RouteMap from "./RouteMap";
 import RunPhotos from "./RunPhotos";
-import RunVideo from "./RunVideo";
 import EventGalleryBanner from "./EventGalleryBanner";
 
 function resolveRacePhotos(race: { runId?: string; photos?: string[] }) {
@@ -26,30 +25,27 @@ export default function Races() {
   const route = featuredRace.runId ? findRunById(featuredRace.runId)?.map ?? null : null;
   const spotlightPhotos = spotlightRace ? resolveRacePhotos(spotlightRace) : [];
   const spotlightCover = spotlightRace ? resolveCoverPhoto(spotlightRace) : null;
-  const spotlightRun = spotlightRace?.runId ? findRunById(spotlightRace.runId) : undefined;
-  const spotlightMap = spotlightRun?.map ?? null;
-  const spotlightVideo = spotlightRun?.video ?? null;
 
   return (
     <motion.section
       id="races"
-      className="mx-auto max-w-[1240px] px-10 max-sm:px-5"
+      className="container-page"
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
       variants={staggerContainer}
     >
-      <div className="grid grid-cols-[220px_1fr] gap-10 border-b-2 border-border py-18 max-[900px]:grid-cols-1">
+      <div className="grid grid-cols-[220px_1fr] gap-10 border-b border-border py-18 max-[900px]:grid-cols-1">
         <SectionHeading
           index="04"
-          intro="Six races in. First 10K at 55:17, then 51:11, two halves — 1:59:15 and 1:49:01 — and a new 10K PB at 47:10."
+          intro="From a first 10K bib to a full marathon in one season — 47:10 10K, halves through 1:44:13, then 42.5 km in 4:14:27."
         >
           Breakthrough
         </SectionHeading>
 
         <div className="grid gap-10">
           {/* Featured half — the finish time carries the accent. */}
-          <motion.article variants={fadeUp} className="border-t-2 border-foreground pt-6">
+          <motion.article variants={fadeUp} className="border-t border-foreground pt-6">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="tag tag-accent">Featured · {featuredRace.date}</span>
               <span className="tag tag-outline">
@@ -62,12 +58,12 @@ export default function Races() {
               <div>
                 <h3 className="text-[1.875rem]">{featuredRace.name}</h3>
                 {featuredRace.story && (
-                  <p className="mt-3.5 max-w-[62ch] text-[17px] leading-[1.55] text-neutral-800">
+                  <p className="mt-3.5 max-w-[62ch] text-[17px] leading-[1.55] text-muted">
                     {featuredRace.story}
                   </p>
                 )}
-                {featuredRace.resultUrl && (
-                  <div className="mt-5.5 flex flex-wrap gap-3">
+                <div className="mt-5.5 flex flex-wrap gap-3">
+                  {featuredRace.resultUrl ? (
                     <a
                       href={featuredRace.resultUrl}
                       target="_blank"
@@ -76,46 +72,45 @@ export default function Races() {
                     >
                       Official result
                     </a>
-                    {featuredRace.runId && (
-                      <a
-                        href={`https://www.strava.com/activities/${featuredRace.runId}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-ghost"
-                      >
-                        Strava
-                      </a>
-                    )}
-                  </div>
-                )}
+                  ) : null}
+                  {featuredRace.runId ? (
+                    <a
+                      href={`https://www.strava.com/activities/${featuredRace.runId}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={featuredRace.resultUrl ? "btn-ghost" : "btn-primary"}
+                    >
+                      View on Strava
+                    </a>
+                  ) : null}
+                </div>
               </div>
-              <div className="text-right max-[900px]:text-left">
-                <p
-                  className="metric text-[clamp(2.5rem,5vw,3.75rem)] leading-none text-accent"
-                  aria-label={`Finish time ${featuredRace.time}`}
-                >
-                  {featuredRace.time}
-                </p>
-                {featuredRace.chipTime && (
-                  <p className="kicker mt-2 text-neutral-600">Official chip</p>
-                )}
-              </div>
+              <p
+                className="metric text-[clamp(2.5rem,5vw,3.75rem)] leading-none text-accent"
+                aria-label={`Finish time ${featuredRace.time}`}
+              >
+                {featuredRace.time}
+              </p>
             </div>
 
             {route && (
-              <div className="mt-6 border-2 border-border">
+              <div className="mt-6 overflow-hidden rounded-[1rem] border border-border bg-surface">
                 <RouteMap map={route} tone="light" className="aspect-[16/7] h-auto w-full p-6" />
               </div>
             )}
           </motion.article>
 
-          {featuredRace.eventGallery && <EventGalleryBanner gallery={featuredRace.eventGallery} />}
+          {(featuredRace.eventGallery || spotlightRace?.eventGallery) && (
+            <EventGalleryBanner
+              gallery={(featuredRace.eventGallery || spotlightRace?.eventGallery)!}
+            />
+          )}
 
-          {/* Latest race */}
+          {/* Spotlight race — prefers entries with photography */}
           {spotlightRace && (
-            <motion.article variants={fadeUp} className="border-t-2 border-border pt-6">
+            <motion.article variants={fadeUp} className="border-t border-border pt-6">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="tag tag-neutral">Latest · {spotlightRace.date}</span>
+                <span className="tag tag-neutral">Spotlight · {spotlightRace.date}</span>
                 <span className="tag tag-outline">
                   {spotlightRace.distance}
                   {spotlightRace.note ? ` · ${spotlightRace.note}` : ""}
@@ -126,7 +121,7 @@ export default function Races() {
                 <div>
                   <h3 className="text-[1.625rem]">{spotlightRace.name}</h3>
                   {spotlightRace.story && (
-                    <p className="mt-3.5 max-w-[62ch] text-[17px] leading-[1.55] text-neutral-800">
+                    <p className="mt-3.5 max-w-[62ch] text-[17px] leading-[1.55] text-muted">
                       {spotlightRace.story}
                     </p>
                   )}
@@ -153,14 +148,9 @@ export default function Races() {
                     )}
                   </div>
                 </div>
-                <div className="text-right max-[900px]:text-left">
-                  <p className="metric text-[clamp(2.125rem,4vw,3rem)] leading-none">
-                    {spotlightRace.time}
-                  </p>
-                  {spotlightRace.chipTime && (
-                    <p className="kicker mt-2 text-neutral-600">Official chip</p>
-                  )}
-                </div>
+                <p className="metric text-[clamp(2.125rem,4vw,3rem)] leading-none">
+                  {spotlightRace.time}
+                </p>
               </div>
 
               {spotlightCover && spotlightPhotos.length > 0 && (
@@ -168,58 +158,31 @@ export default function Races() {
                   <RunPhotos photos={spotlightPhotos} alt={spotlightRace.name} layout="strip" />
                 </div>
               )}
-
-              {spotlightVideo && (
-                <div className="mt-6 grid grid-cols-[1fr_auto] items-start gap-8 border-t-2 border-border pt-6 max-[900px]:grid-cols-1">
-                  {spotlightMap && (
-                    <div className="border-2 border-border">
-                      <RouteMap
-                        map={spotlightMap}
-                        tone="light"
-                        className="aspect-[16/7] h-auto w-full p-5"
-                      />
-                    </div>
-                  )}
-                  <div className="border-2 border-border p-3 sm:min-w-[240px]">
-                    <RunVideo video={spotlightVideo} title={spotlightRace.name} />
-                  </div>
-                </div>
-              )}
-
-              {!spotlightVideo && spotlightMap && (
-                <div className="mt-6 border-2 border-border">
-                  <RouteMap
-                    map={spotlightMap}
-                    tone="light"
-                    className="aspect-[16/7] h-auto w-full p-5"
-                  />
-                </div>
-              )}
             </motion.article>
           )}
 
           {/* Earlier results — ruled row grid. */}
           <motion.div variants={fadeUp}>
-            <h4 className="border-b-2 border-border pb-2.5 text-[1.1875rem]">The path so far</h4>
+            <h4 className="border-b border-border pb-2.5 text-[1.1875rem]">The path so far</h4>
             <ul>
               {supportingRaces.map((race) => {
                 const thumb = resolveCoverPhoto(race);
                 return (
                   <li
                     key={`${race.date}-${race.name}`}
-                    className="rule-row grid grid-cols-[130px_1fr_110px_90px] items-baseline gap-4 border-b-2 border-border py-5 pr-3 max-[900px]:grid-cols-[1fr_auto]"
+                    className="rule-row grid grid-cols-[130px_1fr_110px_90px] items-baseline gap-4 border-b border-border py-5 pr-3 max-[900px]:grid-cols-[1fr_auto]"
                   >
-                    <p className="text-[13px] font-semibold text-neutral-700">{race.date}</p>
+                    <p className="text-[13px] font-semibold text-muted">{race.date}</p>
                     <div>
-                      <p className="text-lg font-extrabold">{race.name}</p>
+                      <p className="text-lg font-semibold">{race.name}</p>
                       {race.note && <p className="mt-1 text-[13px] text-accent">{race.note}</p>}
                       {race.story && (
-                        <p className="mt-2 max-w-[58ch] text-[15px] leading-[1.5] text-neutral-800">
+                        <p className="mt-2 max-w-[58ch] text-[15px] leading-[1.5] text-muted">
                           {race.story}
                         </p>
                       )}
                       {thumb && (
-                        <div className="relative mt-3 hidden h-14 w-14 border-2 border-border lg:block">
+                        <div className="relative mt-3 hidden h-14 w-14 border border-border lg:block">
                           <Image
                             src={photoSrc(thumb)}
                             alt=""

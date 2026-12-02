@@ -18,8 +18,8 @@ export default function Origin() {
           <motion.li
             key={beat.title}
             variants={fadeUp}
-            className={`rule-row grid grid-cols-[160px_1fr] gap-6 border-t-2 border-border py-6 pr-5 max-[700px]:grid-cols-1 ${
-              i === originBeats.length - 1 ? "border-b-2" : ""
+            className={`rule-row grid grid-cols-[160px_1fr] gap-6 border-t border-border py-6 pr-5 max-[700px]:grid-cols-1 ${
+              i === originBeats.length - 1 ? "border-b" : ""
             }`}
           >
             <div>
@@ -28,7 +28,7 @@ export default function Origin() {
             </div>
             <div>
               <h3 className="text-xl">{beat.title}</h3>
-              <p className="mt-2.5 max-w-[70ch] text-base leading-[1.55] text-neutral-800">
+              <p className="mt-2.5 max-w-[70ch] text-base leading-[1.55] text-muted">
                 {beat.detail}
               </p>
             </div>

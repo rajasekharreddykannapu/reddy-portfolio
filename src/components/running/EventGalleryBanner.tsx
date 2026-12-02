@@ -25,7 +25,7 @@ export default function EventGalleryBanner({ gallery }: EventGalleryBannerProps)
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
-      className="rule-row group grid grid-cols-[minmax(0,1fr)_1.2fr] border-2 border-border text-foreground max-[760px]:grid-cols-1"
+      className="rule-row group grid grid-cols-[minmax(0,1fr)_1.2fr] border border-border text-foreground max-[760px]:grid-cols-1"
       aria-label={`${gallery.title} — open event photo gallery`}
     >
       <div className="relative min-h-[11rem]">
@@ -42,10 +42,10 @@ export default function EventGalleryBanner({ gallery }: EventGalleryBannerProps)
           Memzo · Event gallery
         </p>
         <h3 className="mt-2 text-xl">{gallery.title}</h3>
-        <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.5] text-neutral-800">
+        <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.5] text-muted">
           {gallery.subtitle}
         </p>
-        <span className="mt-3 inline-block text-[13px] font-bold uppercase tracking-[0.08em] text-accent-700">
+        <span className="mt-3 inline-block text-[13px] font-bold uppercase tracking-[0.08em] text-accent">
           View gallery →
         </span>
       </div>

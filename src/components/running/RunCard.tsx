@@ -4,15 +4,12 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Run } from "@/lib/runs";
 import { gearById, fmtKm, fmtDay, fmtTimeOfDay, primaryPhoto, photoSrc } from "@/lib/runs";
-import {
-  chipTimeForRunId,
-  displayNameForRun,
-  resultUrlForRunId,
-} from "@/lib/running";
+import { resultUrlForRunId } from "@/lib/running";
 import RouteMap from "./RouteMap";
 import MiniChart from "./MiniChart";
 import RunPhotos from "./RunPhotos";
 import PhotoLightbox from "./PhotoLightbox";
+import RunVideo from "./RunVideo";
 
 /** A right-aligned numeric cell in the log row. */
 function Cell({ label, value }: { label: string; value: string }) {
@@ -44,35 +41,25 @@ export default function RunCard({ run }: { run: Run }) {
   const maxKmh = run.maxSpeed ? (run.maxSpeed * 3.6).toFixed(1) : null;
   const stravaUrl = `https://www.strava.com/activities/${run.id}`;
   const resultUrl = resultUrlForRunId(run.id);
-  const chipTime = chipTimeForRunId(run.id);
-  const name = displayNameForRun(run.id, run.name);
   const cover = primaryPhoto(run.photos);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const hasDetail =
-    run.elevation ||
-    run.hr ||
-    run.description ||
-    run.photos.length > 0 ||
-    run.video ||
-    run.calories ||
-    chipTime ||
-    resultUrl;
+    run.elevation || run.hr || run.description || run.photos.length > 0 || run.video || run.calories;
 
   const meta = [
     fmtTimeOfDay(run.date),
     run.photos.length > 1 ? `${run.photos.length} photos` : null,
     run.video ? "video" : null,
-    chipTime ? "chip" : null,
     run.prCount > 0 ? `${run.prCount} PR` : null,
   ].filter(Boolean);
 
   return (
-    <div className="rule-row border-b-2 border-border">
+    <div className="rule-row border-b border-border">
       <div className="grid grid-cols-[1fr_86px_repeat(4,68px)] items-baseline gap-4 py-4 pr-3 max-[760px]:grid-cols-2">
         <div className="min-w-0">
-          <h4 className="truncate text-base font-extrabold" title={name}>
-            {name}
+          <h4 className="truncate text-base font-extrabold" title={run.name}>
+            {run.name}
           </h4>
           {meta.length > 0 && (
             <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
@@ -83,23 +70,23 @@ export default function RunCard({ run }: { run: Run }) {
         <p className="text-[13px] font-semibold text-neutral-700">{fmtDay(run.date)}</p>
         <Cell label="km" value={fmtKm(run.distance)} />
         <Cell label="/km" value={run.pace ?? "—"} />
-        <Cell label={chipTime ? "chip" : "time"} value={chipTime ?? run.duration ?? "—"} />
+        <Cell label="time" value={run.duration ?? "—"} />
         <Cell label="elev" value={`${Math.round(run.elevationGain)}m`} />
       </div>
 
       {cover && (
         <button
           type="button"
-          className="relative mb-4 block h-40 w-full cursor-zoom-in border-2 border-border text-left"
+          className="relative mb-4 block h-40 w-full cursor-zoom-in border border-border text-left"
           onClick={() => {
             setLightboxIndex(Math.max(0, run.photos.indexOf(cover)));
             setLightboxOpen(true);
           }}
-          aria-label={`View photos from ${name}`}
+          aria-label={`View photos from ${run.name}`}
         >
           <Image
             src={photoSrc(cover)}
-            alt={name}
+            alt={run.name}
             fill
             sizes="(max-width: 900px) 100vw, 900px"
             className="grayscale-photo object-cover"
@@ -109,7 +96,7 @@ export default function RunCard({ run }: { run: Run }) {
 
       {hasDetail && (
         <details className="group/d mb-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between border-t-2 border-border pt-3 text-sm font-bold uppercase tracking-[0.08em] text-neutral-700 transition-colors hover:text-accent-700">
+          <summary className="flex cursor-pointer list-none items-center justify-between border-t border-border pt-3 text-sm font-bold uppercase tracking-[0.08em] text-neutral-700 transition-colors hover:text-accent">
             <span>Details</span>
             <svg
               viewBox="0 0 24 24"
@@ -124,32 +111,19 @@ export default function RunCard({ run }: { run: Run }) {
           </summary>
 
           <div className="mt-4 grid gap-4">
-            {chipTime && run.duration && chipTime !== run.duration && (
-              <p className="text-[13px] text-neutral-700">
-                <span className="font-bold text-accent-700">Official chip · {chipTime}</span>
-                {" · "}
-                Moving (Strava) · {run.duration}
-              </p>
-            )}
-
             {run.video && (
-              <a
-                href={run.video.watchUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="link-line text-[13px] font-bold uppercase tracking-[0.08em] text-accent-700"
-              >
-                {run.video.label ? `${run.video.label} — ` : ""}Watch on YouTube
-              </a>
+              <div className="border border-border">
+                <RunVideo video={run.video} title={run.name} />
+              </div>
             )}
 
             {run.description && (
-              <p className="border-l-2 border-accent pl-3 text-sm leading-relaxed text-neutral-800">
+              <p className="border-l-2 border-accent pl-3 text-sm leading-relaxed text-muted">
                 {run.description}
               </p>
             )}
 
-            {run.photos.length > 0 && <RunPhotos photos={run.photos} alt={name} layout="strip" />}
+            {run.photos.length > 0 && <RunPhotos photos={run.photos} alt={run.name} layout="strip" />}
 
             {run.elevation && (
               <div>
@@ -176,7 +150,7 @@ export default function RunCard({ run }: { run: Run }) {
             )}
 
             {!cover && run.map && (
-              <div className="border-2 border-border p-2">
+              <div className="border border-border p-2">
                 <RouteMap map={run.map} className="aspect-[2/1] w-full" />
               </div>
             )}
@@ -192,7 +166,7 @@ export default function RunCard({ run }: { run: Run }) {
 
             {shoe && (
               <p className="text-[13px] text-neutral-700">
-                <span className="text-accent-700">{shoe.label}</span> · {shoe.model}
+                <span className="text-accent">{shoe.label}</span> · {shoe.model}
               </p>
             )}
 
@@ -213,7 +187,7 @@ export default function RunCard({ run }: { run: Run }) {
       {run.photos.length > 0 && (
         <PhotoLightbox
           photos={run.photos}
-          alt={name}
+          alt={run.name}
           open={lightboxOpen}
           index={lightboxIndex}
           onClose={() => setLightboxOpen(false)}

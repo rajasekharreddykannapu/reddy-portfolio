@@ -16,7 +16,7 @@ export default function Impact() {
               {item.metric}
             </p>
             <h3 className="mt-3.5 text-[1.3125rem]">{item.title}</h3>
-            <p className="mt-3 text-[15px] leading-[1.55] text-neutral-800">{item.description}</p>
+            <p className="mt-3 text-[15px] leading-[1.55] text-muted">{item.description}</p>
           </motion.article>
         ))}
       </div>

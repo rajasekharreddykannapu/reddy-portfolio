@@ -24,16 +24,16 @@ export default function MobileNav({
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-10 items-center justify-center border-2 border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
       >
         <svg
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 20 20"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="square"
+          strokeWidth="1.8"
+          strokeLinecap="round"
           aria-hidden
         >
           {open ? (
@@ -54,24 +54,21 @@ export default function MobileNav({
       {open ? (
         <div
           id="mobile-nav-panel"
-          className="absolute inset-x-0 top-full border-b-2 border-border bg-background"
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-2xl border border-border bg-surface shadow-xl"
         >
-          <nav
-            aria-label={label}
-            className="mx-auto flex max-w-[1240px] flex-col px-10 py-1 max-sm:px-5"
-          >
+          <nav aria-label={label} className="flex flex-col px-4 py-2">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="link-line border-t border-border py-3.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-neutral-800 transition-colors first:border-t-0 hover:text-foreground"
+                className="border-t border-border py-3 text-sm font-medium text-muted transition-colors first:border-t-0 hover:text-foreground"
               >
                 {link.label}
               </a>
             ))}
             {showSocial ? (
-              <div className="border-t border-border py-4">
+              <div className="border-t border-border py-3">
                 <SocialLinks />
               </div>
             ) : null}

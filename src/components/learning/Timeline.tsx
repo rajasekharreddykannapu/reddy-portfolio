@@ -28,9 +28,9 @@ export default function Timeline({
       </p>
 
       {items.length === 0 ? (
-        <div className="mt-8 border-2 border-border px-6 py-14">
+        <div className="mt-8 border border-border px-6 py-14">
           <p className="kicker">Feeds did not load this pass</p>
-          <p className="mt-2 max-w-[52ch] text-sm text-neutral-800">
+          <p className="mt-2 max-w-[52ch] text-sm text-muted">
             Standing sources are below — try a refresh later.
           </p>
         </div>
@@ -39,8 +39,8 @@ export default function Timeline({
           {items.map((item, i) => (
             <li
               key={item.href}
-              className={`rule-row border-t-2 border-border ${
-                i === items.length - 1 ? "border-b-2" : ""
+              className={`rule-row border-t border-border ${
+                i === items.length - 1 ? "border-b" : ""
               }`}
             >
               <a
@@ -59,7 +59,7 @@ export default function Timeline({
       )}
 
       <div className="mt-14">
-        <h3 className="border-b-2 border-border pb-2.5 text-[1.1875rem]">Standing sources</h3>
+        <h3 className="border-b border-border pb-2.5 text-[1.1875rem]">Standing sources</h3>
         <div className="rule-grid mt-5 grid-cols-1 sm:grid-cols-2">
           {standingReads.map((s) => (
             <a
@@ -70,7 +70,7 @@ export default function Timeline({
               className="block p-5 transition-colors hover:text-accent"
             >
               <p className="text-base font-semibold text-foreground">{s.title}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-800">{s.why}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.why}</p>
             </a>
           ))}
         </div>

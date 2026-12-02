@@ -1,42 +1,49 @@
-import SocialLinks from "@/components/SocialLinks";
+import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import MobileNav from "@/components/MobileNav";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#impact", label: "Impact" },
+  { href: "#work", label: "Work" },
   { href: "/running", label: "Running" },
-  { href: "/learning", label: "Learning" },
+  { href: "/learning", label: "Field Notes" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Header() {
   return (
-    <header className="vt-header sticky top-0 z-50 animate-[fade-down_0.6s_ease-out] border-b-2 border-border bg-background/88 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-10 py-3.5 max-sm:px-5">
-        <a href="#top" className="text-xl font-extrabold tracking-[-0.03em] text-foreground">
-          RRK<span className="text-accent">.</span>
-        </a>
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-7 text-[13px] font-semibold uppercase tracking-[0.06em] lg:flex"
-        >
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="link-line text-neutral-800 transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-4">
-          <SocialLinks className="max-sm:hidden" />
-          <a href="#contact" className="btn-primary">
-            Get in touch
+    <header className="vt-header pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div className="nav-shell pointer-events-auto relative">
+        <div className="flex items-center justify-between gap-4 px-4 py-2.5 sm:px-5">
+          <a
+            href="#top"
+            className="display shrink-0 text-[15px] font-semibold tracking-[-0.03em] text-foreground"
+          >
+            RRK<span className="text-accent">.</span>
           </a>
-          <MobileNav links={links} label="Primary" showSocial />
+
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-6 text-[13px] font-medium text-muted lg:flex"
+          >
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link href="#contact" className="btn-primary hidden sm:inline-flex">
+              Get in touch
+            </Link>
+            <MobileNav links={links} label="Primary" showSocial />
+          </div>
         </div>
       </div>
     </header>

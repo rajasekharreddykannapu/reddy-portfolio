@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/lib/resume";
 
-export const alt = `${profile.name} — ${profile.title}`;
+export const alt = `${profile.name} — ${profile.designation}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,38 +16,41 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           padding: "72px 80px",
-          background: "linear-gradient(145deg, #0b0e14 0%, #141a24 55%, #1a2332 100%)",
-          color: "#f4f1ec",
+          background: "#0B0D10",
+          color: "#F4F4F5",
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <p
             style={{
               margin: 0,
-              fontSize: 22,
-              letterSpacing: "0.2em",
+              fontSize: 20,
+              letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#f59e0b",
+              color: "#BEF264",
             }}
           >
-            Engineering · Running · Field notes
+            Engineering · AI · Endurance
           </p>
           <h1
             style={{
               margin: 0,
-              fontSize: 64,
-              fontWeight: 700,
+              fontSize: 58,
+              fontWeight: 650,
               lineHeight: 1.05,
-              maxWidth: 900,
+              maxWidth: 920,
+              letterSpacing: "-0.03em",
             }}
           >
-            {profile.name}
+            {profile.headline}
           </h1>
-          <p style={{ margin: 0, fontSize: 30, color: "#c8c2b8" }}>{profile.title}</p>
+          <p style={{ margin: 0, fontSize: 26, color: "#A1A1AA" }}>
+            {profile.name} · {profile.title}
+          </p>
         </div>
-        <p style={{ margin: 0, fontSize: 24, color: "#9ca3af", maxWidth: 900 }}>
-          Production AI agents · .NET 8 · TypeScript · LLMs · Hyderabad
+        <p style={{ margin: 0, fontSize: 22, color: "#A1A1AA" }}>
+          Kenyt.AI · Hyderabad · Strava-synced running journal
         </p>
       </div>
     ),

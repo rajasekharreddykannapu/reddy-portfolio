@@ -1,20 +1,21 @@
+import Link from "next/link";
 import { profile } from "@/lib/resume";
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-border">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-10 py-8 text-sm text-muted max-sm:px-5">
+    <footer className="border-t border-border">
+      <div className="container-page flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-muted">
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
-        <nav className="flex gap-5">
-          <a href="/running" className="link-line transition-colors hover:text-accent-700">
+        <nav className="flex flex-wrap gap-5">
+          <Link href="/running" className="transition-colors hover:text-accent">
             Running
-          </a>
-          <a href="/learning" className="link-line transition-colors hover:text-accent-700">
-            Learning
-          </a>
-          <a href="#top" className="link-line transition-colors hover:text-accent-700">
+          </Link>
+          <Link href="/learning" className="transition-colors hover:text-accent">
+            Field Notes
+          </Link>
+          <a href="#top" className="transition-colors hover:text-accent">
             Back to top
           </a>
         </nav>

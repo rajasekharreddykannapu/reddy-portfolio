@@ -86,32 +86,6 @@ export const gearById: Record<string, { model: string; label: string }> = {
   "29723521": { model: "Barefoot", label: "No shoes" },
 };
 
-/** Live km per editorial shoe, summed from Strava gear ids on activities. */
-export function liveGearKm(
-  shoes: { gearIds: string[]; km: number }[],
-  list: Run[] = runs,
-): { km: number; totalKm: number }[] {
-  const byId = new Map<string, number>();
-  for (const r of list) {
-    if (!r.gearId || r.distance <= 0) continue;
-    const key = r.gearId.replace(/^g/, "");
-    byId.set(key, (byId.get(key) ?? 0) + r.distance);
-  }
-
-  const rows = shoes.map((shoe) => {
-    const ids = new Set(shoe.gearIds.map((id) => id.replace(/^g/, "")));
-    let metres = 0;
-    for (const id of ids) metres += byId.get(id) ?? 0;
-    const live = Math.round(metres / 1000);
-    return { km: live > 0 ? live : shoe.km };
-  });
-
-  return rows.map((row) => ({
-    ...row,
-    totalKm: rows.reduce((s, r) => s + r.km, 0),
-  }));
-}
-
 export type RunMonth = {
   key: string; // "2026-08"
   label: string; // "August 2026"
@@ -303,9 +277,9 @@ export function photoSrc(filename: string): string {
   return `/running/photos/${filename}`;
 }
 
-export function longestRun(): Run | undefined {
-  if (runsOnly.length === 0) return undefined;
-  return runsOnly.reduce((best, r) => (r.distance > best.distance ? r : best));
+export function longestRun(list: Run[] = runsOnly): Run | undefined {
+  if (list.length === 0) return undefined;
+  return list.reduce((best, r) => (r.distance > best.distance ? r : best));
 }
 
 export type HeadlineStat = { value: string; label: string; hint?: string };
@@ -350,12 +324,67 @@ export function headlineStats(list: Run[] = runsOnly): HeadlineStat[] {
   ];
 }
 
+/** Day-level training consistency for heatmap (runs only, authentic dates). */
+export function activityHeatmap(
+  list: Run[] = runsOnly,
+  days = 126,
+): { date: string; count: number; km: number; level: 0 | 1 | 2 | 3 | 4 }[] {
+  if (list.length === 0) return [];
+
+  const byDay = new Map<string, { count: number; km: number }>();
+  for (const r of list) {
+    const key = r.date.slice(0, 10);
+    const cur = byDay.get(key) ?? { count: 0, km: 0 };
+    cur.count += 1;
+    cur.km += r.distance / 1000;
+    byDay.set(key, cur);
+  }
+
+  const latest = [...byDay.keys()].sort().at(-1);
+  if (!latest) return [];
+
+  const end = new Date(`${latest}T12:00:00`);
+  const start = new Date(end);
+  start.setDate(start.getDate() - (days - 1));
+
+  // Align to Monday so the grid reads as weeks × weekdays.
+  const startDay = (start.getDay() + 6) % 7;
+  start.setDate(start.getDate() - startDay);
+
+  const out: { date: string; count: number; km: number; level: 0 | 1 | 2 | 3 | 4 }[] = [];
+  const cursor = new Date(start);
+  const endPad = new Date(end);
+  const endDay = (endPad.getDay() + 6) % 7;
+  endPad.setDate(endPad.getDate() + (6 - endDay));
+
+  while (cursor <= endPad) {
+    const y = cursor.getFullYear();
+    const m = String(cursor.getMonth() + 1).padStart(2, "0");
+    const d = String(cursor.getDate()).padStart(2, "0");
+    const key = `${y}-${m}-${d}`;
+    const bucket = byDay.get(key);
+    const count = bucket?.count ?? 0;
+    const km = bucket?.km ?? 0;
+    let level: 0 | 1 | 2 | 3 | 4 = 0;
+    if (count > 0) {
+      if (km >= 15 || count >= 2) level = 4;
+      else if (km >= 10) level = 3;
+      else if (km >= 5) level = 2;
+      else level = 1;
+    }
+    out.push({ date: key, count, km: Math.round(km * 10) / 10, level });
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  return out;
+}
+
 /** Overlay the live longest run onto the static PR strip. */
 export function withLiveLongest(
   records: HeadlineRecord[],
   list: Run[] = runsOnly,
 ): HeadlineRecord[] {
-  const longest = longestRun();
+  const longest = longestRun(list);
   if (!longest) return records;
   const km = (longest.distance / 1000).toFixed(1);
   return records.map((rec) =>
@@ -370,9 +399,14 @@ export function withLiveLongest(
 }
 
 function parseRaceTime(time: string): number {
-  const parts = time.split(":").map(Number);
+  const cleaned = time.replace(/^sub-?\s*/i, "").trim();
+  const parts = cleaned.split(":").map(Number);
   if (parts.length === 3 && parts.every((n) => !Number.isNaN(n))) {
     return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  }
+  // Editorial shorthand H:MM (e.g. Sub-1:42 half, Sub-4:16 marathon).
+  if (parts.length === 2 && parts.every((n) => !Number.isNaN(n)) && parts[0] <= 12) {
+    return parts[0] * 3600 + parts[1] * 60;
   }
   if (parts.length === 2 && parts.every((n) => !Number.isNaN(n))) {
     return parts[0] * 60 + parts[1];
@@ -380,7 +414,7 @@ function parseRaceTime(time: string): number {
   return Number.POSITIVE_INFINITY;
 }
 
-/** Best chip-time half marathon from the editorial race list. */
+/** Best half marathon from the editorial race list (Strava-backed times). */
 export function withLiveHalfMarathon(records: HeadlineRecord[]): HeadlineRecord[] {
   const halves = races.filter((race) => /half/i.test(race.distance));
   let best = halves[0];
@@ -407,7 +441,34 @@ export function withLiveHalfMarathon(records: HeadlineRecord[]): HeadlineRecord[
   );
 }
 
-/** Best chip-time 10K from the editorial race list. */
+/** Best marathon from the editorial race list (Strava-backed times). */
+export function withLiveMarathon(records: HeadlineRecord[]): HeadlineRecord[] {
+  const fulls = races.filter((race) => /full marathon|marathon/i.test(race.distance) && !/half/i.test(race.distance));
+  let best = fulls[0];
+  let bestSec = best ? parseRaceTime(best.time) : Number.POSITIVE_INFINITY;
+
+  for (const race of fulls.slice(1)) {
+    const sec = parseRaceTime(race.time);
+    if (sec < bestSec) {
+      best = race;
+      bestSec = sec;
+    }
+  }
+
+  if (!best) return records;
+
+  return records.map((rec) =>
+    rec.label === "Marathon"
+      ? {
+          value: best.time,
+          label: rec.label,
+          note: `${best.name} · ${best.date}`,
+        }
+      : rec,
+  );
+}
+
+/** Best 10K from the editorial race list (chip time when recorded). */
 export function withLive10K(records: HeadlineRecord[]): HeadlineRecord[] {
   const tens = races.filter((race) => /^10K$/i.test(race.distance.trim()));
   let best = tens[0];

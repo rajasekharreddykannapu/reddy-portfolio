@@ -1,13 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  runningProfile,
-  runStats,
-  records,
-  heroRouteSilhouette,
-  displayNameForRun,
-} from "@/lib/running";
+import { runningProfile, runStats, records, heroRouteSilhouette } from "@/lib/running";
 import {
   findRunById,
   longestRun,
@@ -15,11 +10,20 @@ import {
   headlineStats,
   withLiveLongest,
   withLiveHalfMarathon,
+  withLiveMarathon,
   withLive10K,
 } from "@/lib/runs";
+import { displayNameForRun } from "@/lib/running";
 import { staggerContainer, fadeUp } from "@/lib/motion";
 import Counter from "@/components/Counter";
 import RouteMap from "./RouteMap";
+
+const heroPhotos = [
+  { src: "/running/photos/nmdc-finish.jpg", alt: "NMDC Hyderabad Half Marathon finish" },
+  { src: "/running/photos/monsoon-stride.jpg", alt: "Monsoon run stride" },
+  { src: "/running/photos/nmdc-celebrate.jpg", alt: "Celebrating after NMDC" },
+  { src: "/running/photos/monsoon-finish.jpg", alt: "Monsoon run finish" },
+];
 
 function resolveHeroRun() {
   const fromId = findRunById(runningProfile.heroRunId);
@@ -34,101 +38,124 @@ export default function RunningHero() {
   const map = heroRun?.map ?? heroRouteSilhouette;
   const stats = hasRunData ? headlineStats() : runStats;
   const prs = hasRunData
-    ? withLive10K(withLiveHalfMarathon(withLiveLongest(records)))
+    ? withLive10K(withLiveMarathon(withLiveHalfMarathon(withLiveLongest(records))))
     : records;
+  const heroLabel = heroRun
+    ? displayNameForRun(heroRun.id, heroRun.name)
+    : "Long run";
 
   return (
-    <section id="top" className="mx-auto max-w-[1240px] px-10 max-sm:px-5">
+    <section id="top" className="container-page pt-[calc(var(--nav-offset)+1.5rem)] pb-4">
       <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-        <div className="grid grid-cols-[1.4fr_1fr] items-end gap-12 border-b-2 border-border pt-20 pb-12 max-[900px]:grid-cols-1">
-          <div>
-            <motion.p variants={fadeUp} className="kicker flex items-center gap-2.5">
-              <span aria-hidden className="inline-block h-0.5 w-7 bg-accent" />
-              {runningProfile.kicker}
-            </motion.p>
-            <motion.h1
-              variants={fadeUp}
-              className="mt-6.5 max-w-[20ch] text-[clamp(2.5rem,6.4vw,5.25rem)] leading-[0.94]"
-            >
-              {runningProfile.headline}
-            </motion.h1>
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 max-w-[54ch] text-[1.1875rem] leading-[1.55] text-neutral-800"
-            >
-              {runningProfile.intro}
-            </motion.p>
-            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
-              <a href="#origin" className="btn-primary">
-                Read the journey
-              </a>
-              <a
-                href={runningProfile.stravaUrl}
-                target="_blank"
-                rel="me noreferrer"
-                className="btn-ghost"
-              >
-                Strava
-              </a>
+        <div className="grid items-stretch gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <motion.div
+            variants={fadeUp}
+            className="relative overflow-hidden rounded-[1.5rem] border border-border bg-surface"
+          >
+            <div className="relative aspect-[16/11] min-h-[280px] sm:min-h-[340px]">
+              <Image
+                src={heroPhotos[0].src}
+                alt={heroPhotos[0].alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <p className="kicker text-accent">{runningProfile.kicker}</p>
+                <h1 className="mt-3 max-w-[14ch] text-[clamp(2.2rem,5vw,4.25rem)] leading-[0.95]">
+                  {runningProfile.headline}
+                </h1>
+                <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-foreground/80 sm:text-base">
+                  {runningProfile.intro}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href="#races" className="btn-primary">
+                    Race archive
+                  </a>
+                  <a
+                    href={runningProfile.stravaUrl}
+                    target="_blank"
+                    rel="me noreferrer"
+                    className="btn-ghost"
+                  >
+                    Strava
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-2">
+              {heroPhotos.slice(1).map((photo) => (
+                <div
+                  key={photo.src}
+                  className="photo-cover relative aspect-[4/5] overflow-hidden border border-border"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="200px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+              <div className="photo-cover relative col-span-2 aspect-[16/7] overflow-hidden border border-border bg-surface p-4">
+                <RouteMap map={map} tone="dark" className="h-full w-full" />
+                <p className="kicker mt-2 flex justify-between gap-3 text-[10px]">
+                  <span>{heroLabel}</span>
+                  <span className="text-accent">
+                    {heroRun ? `${(heroRun.distance / 1000).toFixed(1)} km` : runningProfile.since}
+                  </span>
+                </p>
+              </div>
             </motion.div>
           </div>
+        </div>
 
-          {/* Featured route — flat, 2px edge, no glow panel. */}
-          <motion.figure variants={fadeUp}>
-            <div className="border-2 border-border">
-              <RouteMap map={map} tone="light" className="aspect-[4/3] h-auto w-full p-7" />
+        <motion.dl
+          variants={fadeUp}
+          id="stats"
+          aria-label="By the numbers"
+          className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-[1.1rem] border border-border bg-surface px-4 py-5 sm:px-5"
+            >
+              <dd>
+                <Counter
+                  value={stat.value}
+                  className="metric block text-[clamp(1.6rem,3.5vw,2.35rem)] leading-none text-foreground"
+                />
+              </dd>
+              <dt className="kicker mt-2.5">{stat.label}</dt>
+              {stat.hint ? <p className="mt-1 text-xs text-muted">{stat.hint}</p> : null}
             </div>
-            <figcaption className="kicker mt-3 flex justify-between gap-4">
-              <span>
-                Featured route ·{" "}
-                {heroRun ? displayNameForRun(heroRun.id, heroRun.name) : "Long run"}
-              </span>
-              <span className="text-accent">
-                {heroRun ? `${(heroRun.distance / 1000).toFixed(1)} km` : runningProfile.since}
-              </span>
-            </figcaption>
-          </motion.figure>
-        </div>
+          ))}
+        </motion.dl>
 
-        {/* Stat row — 2px vertical rules, last figure in the accent. */}
-        <div id="stats" aria-label="By the numbers">
-          <dl className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] border-b-2 border-border">
-            {stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={`py-7.5 ${i === 0 ? "pr-7" : "px-7"} ${
-                  i === stats.length - 1 ? "" : "border-r-2 border-border"
-                }`}
-              >
-                <dd>
-                  <Counter
-                    value={stat.value}
-                    className={`metric block text-[clamp(2.125rem,4.2vw,3.375rem)] leading-none ${
-                      i === stats.length - 1 ? "text-accent" : "text-foreground"
-                    }`}
-                  />
-                </dd>
-                <dt className="kicker mt-2">{stat.label}</dt>
-                {stat.hint && (
-                  <p className="mt-1 text-[13px] text-neutral-600">{stat.hint}</p>
-                )}
-              </div>
-            ))}
-          </dl>
-
-          {/* Personal records — gap-as-divider grid. */}
-          <ul className="rule-grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] border-b-2 border-border">
-            {prs.map((rec) => (
-              <li key={rec.label} className="p-6">
-                <p className="metric text-[2rem] leading-none text-foreground">{rec.value}</p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-accent">
-                  {rec.label}
-                </p>
-                <p className="mt-1.5 text-[13px] leading-snug text-neutral-700">{rec.note}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <motion.ul
+          variants={fadeUp}
+          className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4"
+        >
+          {prs.map((rec) => (
+            <li
+              key={rec.label}
+              className="rounded-[1.1rem] border border-border bg-background px-4 py-5"
+            >
+              <p className="metric text-[1.65rem] leading-none text-accent sm:text-[1.85rem]">
+                {rec.value}
+              </p>
+              <p className="kicker mt-2.5 text-foreground">{rec.label}</p>
+              <p className="mt-1.5 text-xs leading-snug text-muted">{rec.note}</p>
+            </li>
+          ))}
+        </motion.ul>
       </motion.div>
     </section>
   );
