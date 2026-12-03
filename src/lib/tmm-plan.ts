@@ -81,13 +81,13 @@ export const planPhases: {
     id: "specific",
     label: "Specific",
     weeks: "12–16",
-    detail: "Peak long runs (32–34K), MP work, then Tata Steel World 25K as a tune-up.",
+    detail: "Peak long runs, Godavari full, then Tata Steel Kolkata 25K as the Procam Slam tune-up.",
   },
   {
     id: "taper",
     label: "Taper",
     weeks: "17–19",
-    detail: "Cut volume, keep sharpness — progressive half, short long, then TMM.",
+    detail: "City Slam Winter half, short long, then TMM to finish the Procam Slam.",
   },
 ];
 
@@ -326,22 +326,22 @@ export const planWeeks: PlanWeek[] = [
     start: "2026-11-30",
     label: "Nov 30",
     phase: "specific",
-    focus: "Peak long — 34K hilly progressive",
-    runKm: 73,
+    focus: "Godavari River Marathon",
+    runKm: 81,
     mon: D(S.strength("Legs & Core")),
     tue: D(S.easy("11 km")),
     wed: D(S.hills("11 km", "Alternating Hill Reps")),
     thu: D(S.easy("6.5 km")),
-    fri: D(S.strength("Full Body"), S.tempo("10 km", "Tempo 6 km")),
+    fri: D(S.strength("Full Body"), S.easy("10 km")),
     sat: D(S.rest()),
-    sun: D(S.long("34 km", "Hilly Progressive Long Run")),
+    sun: D(S.race("42.2 km", "Godavari River Marathon", "6 Dec 2026")),
   },
   {
     week: 14,
     start: "2026-12-07",
     label: "Dec 7",
     phase: "specific",
-    focus: "Cutback long before 25K",
+    focus: "Cutback long before Kolkata 25K",
     runKm: 44,
     mon: D(S.strength("Legs & Core")),
     tue: D(S.easy("8 km")),
@@ -356,7 +356,7 @@ export const planWeeks: PlanWeek[] = [
     start: "2026-12-14",
     label: "Dec 14",
     phase: "specific",
-    focus: "Tata Steel World 25K",
+    focus: "Tata Steel Kolkata 25K — Procam Slam",
     runKm: 43,
     mon: D(S.rest()),
     tue: D(S.easy("9 km")),
@@ -364,7 +364,7 @@ export const planWeeks: PlanWeek[] = [
     thu: D(S.intervals("9 km", "Descending Intervals")),
     fri: D(S.strength("Full Body")),
     sat: D(S.rest()),
-    sun: D(S.race("25 km", "Tata Steel World 25K", "20 Dec 2026")),
+    sun: D(S.race("25 km", "Tata Steel Kolkata 25K", "20 Dec 2026 · Procam Slam")),
   },
   {
     week: 16,
@@ -386,7 +386,7 @@ export const planWeeks: PlanWeek[] = [
     start: "2026-12-28",
     label: "Dec 28",
     phase: "taper",
-    focus: "Progressive half as long run",
+    focus: "City Slam Winter Run",
     runKm: 60,
     mon: D(S.strength("Legs & Core")),
     tue: D(S.easy("12 km")),
@@ -394,7 +394,7 @@ export const planWeeks: PlanWeek[] = [
     thu: D(S.easy("10 km")),
     fri: D(S.strength("Full Body"), S.tempo("8 km", "Tempo 2 km Repeats")),
     sat: D(S.rest()),
-    sun: D(S.long("21.1 km", "Half Marathon Progressive Long")),
+    sun: D(S.race("21.1 km", "Hyderabad City Slam Winter Run", "3 Jan 2027")),
   },
   {
     week: 18,
@@ -464,30 +464,55 @@ export function sessionsForWeek(week: PlanWeek): PlanSessionRef[] {
   );
 }
 
-/** Monday 00:00 local-ish — use UTC noon to avoid TZ edge cases. */
+/** Monday noon anchor — date-only plan starts compared in Asia/Kolkata calendar days. */
 function parseStart(iso: string): Date {
-  return new Date(`${iso}T12:00:00`);
+  return new Date(`${iso}T12:00:00+05:30`);
+}
+
+function kolkataTodayISO(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
 }
 
 export function currentPlanWeek(now = new Date()): PlanWeek {
-  const t = now.getTime();
+  const today = kolkataTodayISO(now);
   for (let i = planWeeks.length - 1; i >= 0; i--) {
-    const start = parseStart(planWeeks[i].start).getTime();
-    if (t >= start) return planWeeks[i];
+    if (today >= planWeeks[i].start) return planWeeks[i];
   }
   return planWeeks[0];
 }
 
-/** Local weekday → plan day key (Mon–Sun). */
+/** Asia/Kolkata weekday → plan day key (Mon–Sun). */
 export function todayPlanDay(now = new Date()): PlanDayKey {
-  const js = now.getDay(); // 0 Sun … 6 Sat
-  return DAY_KEYS[js === 0 ? 6 : js - 1];
+  const label = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+  }).format(now);
+  const map: Record<string, PlanDayKey> = {
+    Mon: "mon",
+    Tue: "tue",
+    Wed: "wed",
+    Thu: "thu",
+    Fri: "fri",
+    Sat: "sat",
+    Sun: "sun",
+  };
+  return map[label] ?? "mon";
+}
+
+export function daysUntilRace(now = new Date()): number {
+  const today = kolkataTodayISO(now);
+  const start = parseStart(today).getTime();
+  const race = parseStart(tmmPlan.race.date).getTime();
+  return Math.max(0, Math.ceil((race - start) / 86400000));
 }
 
 export function weeksUntilRace(now = new Date()): number {
-  const race = parseStart(tmmPlan.race.date).getTime();
-  const ms = race - now.getTime();
-  return Math.max(0, Math.ceil(ms / (7 * 86400000)));
+  return Math.max(0, Math.ceil(daysUntilRace(now) / 7));
 }
 
 export const sessionKindLabel: Record<SessionKind, string> = {

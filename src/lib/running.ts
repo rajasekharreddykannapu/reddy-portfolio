@@ -11,15 +11,26 @@ import { profile } from "@/lib/resume";
 export const runningProfile = {
   brand: "Running",
   name: profile.name,
-  kicker: "The running journey",
-  headline: "From one hard loop to marathon distance.",
+  kicker: "Running journal",
+  headline: "Road to Mumbai.",
   intro:
-    "Twelve months ago one park lap left me walking. By June a sub-2 half, August 1:49 at NMDC, a 47:10 10K at Run for Nature, 1:44 at Vedanta Delhi — then 4:14 for a first full at Hyderabad Hitec. No coach, just sunrise miles logged on Strava.",
+    "I started running in early 2026. Since then I’ve gone from park loops to a full marathon, and I’m training for Tata Mumbai Marathon on 17 Jan 2027.",
   stravaUrl: "https://www.strava.com/athletes/202080481",
   since: "Logging since Jan 2026",
   /** Strava activity id for hero route art when runs.json is populated. */
   heroRunId: "20811748125",
+  /** Primary editorial photograph on the journal hub. */
+  heroPhoto: "nmdc-finish.jpg",
 };
+
+/** Official chip vs GPS moving time for display. */
+export function raceTimeLabel(race: { chipTime?: string; time: string }): {
+  time: string;
+  source: "chip" | "gps";
+} {
+  if (race.chipTime) return { time: race.chipTime, source: "chip" };
+  return { time: race.time, source: "gps" };
+}
 
 export type RunStat = { value: string; label: string; hint?: string };
 
@@ -35,7 +46,7 @@ export type RunRecord = { value: string; label: string; note: string };
 
 export const records: RunRecord[] = [
   { value: "4:14:27", label: "Marathon", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
-  { value: "1:44:13", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026" },
+  { value: "1:42:35", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026 · chip" },
   { value: "47:10", label: "10K", note: "Run for Nature · 6 Sep 2026" },
   { value: "42.5 km", label: "Longest run", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
 ];
@@ -207,8 +218,8 @@ export const timeline: TimelineEntry[] = [
     kind: "race",
     title: "Vedanta Delhi — half PB",
     detail:
-      "Vedanta Delhi Half Marathon: 1:44:13 on Strava (21.4 km at 4:52/km). New half personal best — clearer and faster than NMDC.",
-    stat: "21.4 km · 1:44:13",
+      "Vedanta Delhi Half Marathon: 1:42:35 chip (Strava GPS 1:44:13). New half personal best — clearer and faster than NMDC.",
+    stat: "21.1 km · 1:42:35 chip",
   },
   {
     date: "1 Nov 2026",
@@ -370,9 +381,10 @@ export const races: Race[] = [
     name: "Vedanta Delhi Half Marathon",
     distance: "Half marathon",
     time: "1:44:13",
+    chipTime: "1:42:35",
     note: "Half marathon PB",
     story:
-      "1:44:13 on Strava for 21.4 km at 4:52/km — new half personal best in Delhi, five minutes under the NMDC chip.",
+      "1:42:35 chip in Delhi — new half personal best, well under the NMDC chip. Strava logged 1:44:13 for 21.4 km.",
     runId: "20628727991",
   },
   {
@@ -518,8 +530,8 @@ export const engineBeats: EngineBeat[] = [
     date: "18 Oct 2026",
     title: "Vedanta Delhi half",
     detail:
-      "1:44:13 on Strava — new half PB at 4:52/km, five minutes under the NMDC chip.",
-    stat: "1:44:13 · 4:52/km",
+      "1:42:35 chip — new half PB, well under the NMDC chip. Strava GPS was 1:44:13.",
+    stat: "1:42:35 chip",
   },
   {
     date: "1 Nov 2026",
@@ -596,10 +608,10 @@ export const featuredRunHighlights: FeaturedRunHighlight[] = [
   {
     title: "Vedanta Delhi Half",
     date: "18 Oct 2026",
-    distance: "21.4 km",
-    finishTime: "1:44:13",
-    pace: "4:52",
-    note: "Half marathon PB",
+    distance: "21.1 km",
+    finishTime: "1:42:35",
+    pace: "4:51",
+    note: "Half marathon PB · chip",
     runId: "20628727991",
   },
   {
@@ -646,13 +658,34 @@ export type UpcomingEvent = {
 
 export const upcoming: UpcomingEvent[] = [
   {
+    date: "6 Dec 2026",
+    name: "Godavari River Marathon",
+    distance: "Full marathon",
+    location: "Bhadrachalam",
+    status: "registered",
+    chapter: "next",
+    note: "Second full — this weekend.",
+    url: "https://godavaririvermarathon.com/",
+  },
+  {
     date: "20 Dec 2026",
     name: "Tata Steel Kolkata 25K",
     distance: "25 km",
     location: "Kolkata",
     status: "registered",
-    chapter: "next",
+    chapter: "build",
+    note: "Procam Slam checkpoint before Mumbai.",
     url: "https://tatasteelworld25k.procam.in/",
+  },
+  {
+    date: "3 Jan 2027",
+    name: "Hyderabad City Slam Winter Run",
+    distance: "Half marathon",
+    location: "Hyderabad",
+    status: "registered",
+    chapter: "build",
+    note: "Winter Slam — closing the Summer → Monsoon → Winter set.",
+    url: "https://thehigh5tribe.com/hyderabad-city-slam/",
   },
   {
     date: "17 Jan 2027",
@@ -662,8 +695,18 @@ export const upcoming: UpcomingEvent[] = [
     status: "registered",
     chapter: "peak",
     goalTime: "Sub-3:30",
-    note: "A-race — build on the Hitec debut.",
+    note: "A-race — finishes the Procam Slam.",
     url: "https://tatamumbaimarathon.procam.in/",
+  },
+  {
+    date: "21 Feb 2027",
+    name: "Tata Ultra Marathon",
+    distance: "50 km",
+    location: "Lonavala",
+    status: "registered",
+    chapter: "close",
+    note: "First ultra after Mumbai.",
+    url: "https://tataultra.com/",
   },
 ];
 
@@ -671,16 +714,16 @@ export type Goal = { title: string; detail: string };
 
 export const goals: Goal[] = [
   {
-    title: "Tata Mumbai Marathon under 3:30",
+    title: "Finish the Procam Slam at TMM",
     detail:
-      "A-race on 17 Jan 2027. Hitec debut was 4:14:27 — December 25K tune-up, then chase ~4:58/km in Mumbai.",
+      "Tata Steel Kolkata 25K on 20 Dec, then Tata Mumbai Marathon on 17 Jan 2027 to close the Slam. Goal Sub-3:30 — Hitec debut was 4:14:27.",
   },
   {
     title: "Half marathon under 1:40",
-    detail: "Vedanta landed at 1:44:13 — next cut is holding that shape and shaving toward 1:40.",
+    detail: "Vedanta landed at 1:42:35 chip — next cut is holding that shape and shaving toward 1:40.",
   },
   {
-    title: "Run every week, all year",
-    detail: "Consistency over heroics — keep the weekly habit through the Mumbai block.",
+    title: "First 50K at Tata Ultra",
+    detail: "Lonavala on 21 Feb 2027 — step up from the marathon block into ultra distance.",
   },
 ];

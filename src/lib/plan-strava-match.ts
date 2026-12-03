@@ -29,10 +29,12 @@ export function planDayDate(week: PlanWeek, day: PlanDayKey): string {
 }
 
 function todayIso(now = new Date()): string {
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const dayNum = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${dayNum}`;
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
 }
 
 function shiftIso(iso: string, days: number): string {

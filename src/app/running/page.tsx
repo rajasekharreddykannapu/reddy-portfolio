@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
 import { runningDescription, runningOgImage, siteUrl } from "@/lib/seo";
 import { runningProfile } from "@/lib/running";
-import RunningHeader from "@/components/running/RunningHeader";
-import RunningHero from "@/components/running/RunningHero";
-import Origin from "@/components/running/Origin";
-import ProgressionChart from "@/components/running/ProgressionChart";
-import JourneyCharts from "@/components/running/JourneyCharts";
-import ConsistencyHeatmap from "@/components/running/ConsistencyHeatmap";
-import PhotoJournal from "@/components/running/PhotoJournal";
-import Races from "@/components/running/Races";
-import TrainingEngine from "@/components/running/TrainingEngine";
-import MarathonPlan from "@/components/running/MarathonPlan";
-import Upcoming from "@/components/running/Upcoming";
-import RunLog from "@/components/running/RunLog";
-import Footer from "@/components/Footer";
+import JournalIntro from "@/components/running/journal/JournalIntro";
+import LifetimeStats from "@/components/running/journal/LifetimeStats";
+import TrainingBlock from "@/components/running/journal/TrainingBlock";
+import PersonalBests from "@/components/running/journal/PersonalBests";
+import FeaturedRaces from "@/components/running/journal/FeaturedRaces";
+import MileageHeat from "@/components/running/journal/MileageHeat";
+import LatestActivities from "@/components/running/journal/LatestActivities";
+import UpcomingRaces from "@/components/running/journal/UpcomingRaces";
 
 export const metadata: Metadata = {
   title: "Running",
   description: runningDescription,
-  alternates: {
-    canonical: "/running",
-  },
+  alternates: { canonical: "/running" },
   openGraph: {
     type: "website",
     url: `${siteUrl}/running`,
@@ -37,28 +30,17 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * No tinted section wrappers — the 2px rules inside each section do the
- * separating, and PointerSpotlight is gone (no cursor glow in a flat system).
- */
 export default function RunningPage() {
   return (
-    <>
-      <RunningHeader />
-      <main className="flex-1">
-        <RunningHero />
-        <Origin />
-        <ProgressionChart />
-        <JourneyCharts />
-        <ConsistencyHeatmap />
-        <PhotoJournal />
-        <Races />
-        <TrainingEngine />
-        <MarathonPlan />
-        <Upcoming />
-        <RunLog />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <JournalIntro />
+      <LifetimeStats />
+      <TrainingBlock />
+      <PersonalBests />
+      <FeaturedRaces />
+      <MileageHeat />
+      <LatestActivities />
+      <UpcomingRaces />
+    </main>
   );
 }

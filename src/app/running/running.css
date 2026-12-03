@@ -1,0 +1,193 @@
+/* Scoped Tracksmith-inspired running journal.
+   Only applies under .running-journal so the rest of the site is untouched. */
+
+.running-journal {
+  --rj-bg: #f7f6f1;
+  --rj-ink: #181818;
+  --rj-muted: #6b6b66;
+  --rj-line: rgba(24, 24, 24, 0.14);
+  --rj-line-strong: rgba(24, 24, 24, 0.28);
+  --rj-accent: #b74420;
+  --rj-accent-soft: rgba(183, 68, 32, 0.1);
+  --rj-surface: #efeee8;
+  --rj-max: 1080px;
+
+  /* Remap global tokens so nested running components inherit the journal look. */
+  --background: var(--rj-bg);
+  --foreground: var(--rj-ink);
+  --muted: var(--rj-muted);
+  --border: var(--rj-line);
+  --border-strong: var(--rj-line-strong);
+  --accent: var(--rj-accent);
+  --accent-2: #9a3a1b;
+  --accent-foreground: #ffffff;
+  --accent-muted: var(--rj-accent-soft);
+  --surface: var(--rj-surface);
+  --surface-2: #e8e7e1;
+  --neutral-200: #e8e7e1;
+  --neutral-300: #d6d5cf;
+  --neutral-400: #b0afa8;
+  --neutral-500: #8a8982;
+  --neutral-600: #6b6b66;
+  --neutral-700: #4a4a46;
+  --neutral-800: #2e2e2b;
+  --accent-100: #f6ebe6;
+  --accent-200: #edd5c8;
+  --accent-300: #e0b49e;
+  --accent-400: #d07a55;
+  --accent-500: #b74420;
+  --accent-600: #9a3a1b;
+  --accent-700: #8f3418;
+  --accent-800: #6e2812;
+  --accent-900: #4c1b0c;
+
+  background: var(--rj-bg);
+  color: var(--rj-ink);
+  font-family: var(--font-rj-body), system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.running-journal ::selection {
+  background: var(--rj-accent);
+  color: #fff;
+}
+
+.running-journal a {
+  color: inherit;
+}
+
+.running-journal h1,
+.running-journal h2,
+.running-journal h3,
+.running-journal .rj-display {
+  font-family: var(--font-rj-display), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.rj-shell {
+  width: 100%;
+  max-width: var(--rj-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .rj-shell {
+    padding-inline: 2rem;
+  }
+}
+
+.rj-kicker {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rj-muted);
+}
+
+.rj-rule {
+  border: 0;
+  border-top: 1px solid var(--rj-line);
+}
+
+.rj-metric {
+  font-family: var(--font-rj-display), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.rj-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.18s ease, color 0.18s ease;
+}
+
+.rj-link:hover {
+  color: var(--rj-accent);
+  text-decoration-color: var(--rj-accent);
+}
+
+.rj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--rj-ink);
+  background: var(--rj-ink);
+  color: var(--rj-bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.rj-btn:hover {
+  background: var(--rj-accent);
+  border-color: var(--rj-accent);
+  color: #fff;
+}
+
+.rj-btn-ghost {
+  background: transparent;
+  color: var(--rj-ink);
+}
+
+.rj-btn-ghost:hover {
+  background: var(--rj-accent-soft);
+  border-color: var(--rj-accent);
+  color: var(--rj-accent);
+}
+
+.rj-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rj-muted);
+}
+
+.rj-tag-accent {
+  color: var(--rj-accent);
+}
+
+.rj-heat {
+  border-radius: 2px;
+  background: var(--rj-surface);
+}
+
+.rj-heat-1 {
+  background: color-mix(in srgb, var(--rj-accent) 22%, var(--rj-surface));
+}
+.rj-heat-2 {
+  background: color-mix(in srgb, var(--rj-accent) 42%, var(--rj-surface));
+}
+.rj-heat-3 {
+  background: color-mix(in srgb, var(--rj-accent) 68%, var(--rj-surface));
+}
+.rj-heat-4 {
+  background: var(--rj-accent);
+}
+
+.rj-bar {
+  transition: height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rj-bar,
+  .rj-link,
+  .rj-btn {
+    transition: none;
+  }
+}
+
+/* Keep nested site chrome out of the dark-theme token bleed. */
+.running-journal .vt-header {
+  view-transition-name: running-header;
+}

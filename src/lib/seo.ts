@@ -12,7 +12,7 @@ export const homeDescription =
   "Principal Engineering Manager · AI Builder · Endurance Runner. Building intelligent systems at Kenyt.AI and going the extra mile on the road.";
 
 export const runningDescription =
-  "1:44 half PB, 4:14 first full marathon, live Strava stats — the running journey of Kannapu Rajasekhar Reddy.";
+  "Personal running journal — Road to Mumbai, race archive, live Strava stats, and training notes from Kannapu Rajasekhar Reddy.";
 
 export const learningDescription =
   "Daily reading OS for .NET, Azure, Angular, Elastic, and AI product engineering — field notes from the desk.";

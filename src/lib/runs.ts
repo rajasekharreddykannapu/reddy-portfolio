@@ -11,7 +11,7 @@ import runsData from "@/data/runs.json";
 import runPhotos from "@/data/run-photos.json";
 import runVideosData from "@/data/run-videos.json";
 import { parseRunVideos, type RunVideo } from "@/lib/run-videos";
-import { races } from "@/lib/running";
+import { races, raceTimeLabel } from "@/lib/running";
 
 export type RunMap = { viewBox: string; path: string };
 
@@ -84,6 +84,8 @@ export const gearById: Record<string, { model: string; label: string }> = {
   "31160220": { model: "ASICS Novablast 5", label: "Race day" },
   "31050860": { model: "Adidas Duramo SL", label: "Easy days" },
   "29723521": { model: "Barefoot", label: "No shoes" },
+  "33825735": { model: "ASICS Gel-Nimbus 27", label: "Daily trainer" },
+  "33825748": { model: "ASICS Novablast 5", label: "Race day" },
 };
 
 export type RunMonth = {
@@ -319,7 +321,7 @@ export function headlineStats(list: Run[] = runsOnly): HeadlineStat[] {
     {
       value: `${elev.toLocaleString("en-US")} m`,
       label: "Elevation climbed",
-      hint: "≈ half of Everest",
+      hint: "Cumulative gain",
     },
   ];
 }
@@ -414,14 +416,18 @@ function parseRaceTime(time: string): number {
   return Number.POSITIVE_INFINITY;
 }
 
-/** Best half marathon from the editorial race list (Strava-backed times). */
+function raceBestTime(race: (typeof races)[number]): string {
+  return raceTimeLabel(race).time;
+}
+
+/** Best half marathon from the editorial race list (chip when available). */
 export function withLiveHalfMarathon(records: HeadlineRecord[]): HeadlineRecord[] {
   const halves = races.filter((race) => /half/i.test(race.distance));
   let best = halves[0];
-  let bestSec = best ? parseRaceTime(best.time) : Number.POSITIVE_INFINITY;
+  let bestSec = best ? parseRaceTime(raceBestTime(best)) : Number.POSITIVE_INFINITY;
 
   for (const race of halves.slice(1)) {
-    const sec = parseRaceTime(race.time);
+    const sec = parseRaceTime(raceBestTime(race));
     if (sec < bestSec) {
       best = race;
       bestSec = sec;
@@ -433,7 +439,7 @@ export function withLiveHalfMarathon(records: HeadlineRecord[]): HeadlineRecord[
   return records.map((rec) =>
     rec.label === "Half marathon"
       ? {
-          value: best.time,
+          value: raceBestTime(best),
           label: rec.label,
           note: `${best.name} · ${best.date}`,
         }
@@ -441,14 +447,14 @@ export function withLiveHalfMarathon(records: HeadlineRecord[]): HeadlineRecord[
   );
 }
 
-/** Best marathon from the editorial race list (Strava-backed times). */
+/** Best marathon from the editorial race list (chip when available). */
 export function withLiveMarathon(records: HeadlineRecord[]): HeadlineRecord[] {
   const fulls = races.filter((race) => /full marathon|marathon/i.test(race.distance) && !/half/i.test(race.distance));
   let best = fulls[0];
-  let bestSec = best ? parseRaceTime(best.time) : Number.POSITIVE_INFINITY;
+  let bestSec = best ? parseRaceTime(raceBestTime(best)) : Number.POSITIVE_INFINITY;
 
   for (const race of fulls.slice(1)) {
-    const sec = parseRaceTime(race.time);
+    const sec = parseRaceTime(raceBestTime(race));
     if (sec < bestSec) {
       best = race;
       bestSec = sec;
@@ -460,7 +466,7 @@ export function withLiveMarathon(records: HeadlineRecord[]): HeadlineRecord[] {
   return records.map((rec) =>
     rec.label === "Marathon"
       ? {
-          value: best.time,
+          value: raceBestTime(best),
           label: rec.label,
           note: `${best.name} · ${best.date}`,
         }
@@ -472,10 +478,10 @@ export function withLiveMarathon(records: HeadlineRecord[]): HeadlineRecord[] {
 export function withLive10K(records: HeadlineRecord[]): HeadlineRecord[] {
   const tens = races.filter((race) => /^10K$/i.test(race.distance.trim()));
   let best = tens[0];
-  let bestSec = best ? parseRaceTime(best.time) : Number.POSITIVE_INFINITY;
+  let bestSec = best ? parseRaceTime(raceBestTime(best)) : Number.POSITIVE_INFINITY;
 
   for (const race of tens.slice(1)) {
-    const sec = parseRaceTime(race.time);
+    const sec = parseRaceTime(raceBestTime(race));
     if (sec < bestSec) {
       best = race;
       bestSec = sec;
@@ -490,7 +496,7 @@ export function withLive10K(records: HeadlineRecord[]): HeadlineRecord[] {
   return records.map((rec) => {
     if (rec.label === "10K") {
       return {
-        value: best.time,
+        value: raceBestTime(best),
         label: rec.label,
         note: `${best.name} · ${best.date}`,
       };
@@ -509,15 +515,57 @@ export function withLive10K(records: HeadlineRecord[]): HeadlineRecord[] {
 // Formatting helpers.
 export const fmtKm = (m: number) => (m / 1000).toFixed(2);
 
+export const KOLKATA_TZ = "Asia/Kolkata";
+
+/** YYYY-MM-DD in Asia/Kolkata. */
+export function kolkataDateISO(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: KOLKATA_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/** Weekday 0=Mon … 6=Sun in Asia/Kolkata. */
+export function kolkataWeekdayIndex(now = new Date()): number {
+  const label = new Intl.DateTimeFormat("en-US", {
+    timeZone: KOLKATA_TZ,
+    weekday: "short",
+  }).format(now);
+  const map: Record<string, number> = {
+    Mon: 0,
+    Tue: 1,
+    Wed: 2,
+    Thu: 3,
+    Fri: 4,
+    Sat: 5,
+    Sun: 6,
+  };
+  return map[label] ?? 0;
+}
+
 export function fmtDay(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  // Activity timestamps are local wall-clock strings; avoid shifting TZ.
+  const bare = iso.length >= 10 ? iso.slice(0, 10) : iso;
+  const d = new Date(`${bare}T12:00:00`);
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: KOLKATA_TZ,
+  });
 }
 
 export function fmtTimeOfDay(iso: string): string {
   const hour = Number(iso.slice(11, 13));
+  if (Number.isNaN(hour)) return "";
   if (hour < 12) return "Morning";
   if (hour < 17) return "Afternoon";
   if (hour < 21) return "Evening";
   return "Night";
+}
+
+/** Latest five run activities, newest first. */
+export function latestRuns(limit = 5, list: Run[] = runsOnly): Run[] {
+  return [...list].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit);
 }

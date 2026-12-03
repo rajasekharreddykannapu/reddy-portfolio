@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/motion";
-import Section from "@/components/Section";
 import { runs } from "@/lib/runs";
 import {
   buildStravaPlanHits,
@@ -214,16 +213,12 @@ export default function MarathonPlan() {
     hits[sessionKey(week, day, index)];
 
   return (
-    <Section
-      id="tmm-plan"
-      index="06"
-      title="Path to Mumbai"
-      intro="Nineteen weeks to Tata Mumbai Marathon. Sessions clear only when a matching Strava activity syncs to the site."
-    >
-      <div className="grid gap-10">
+    <div id="tmm-plan" className="grid gap-10">
         <motion.article
           variants={fadeUp}
-          className="border-t-2 border-foreground pt-6"
+          initial="hidden"
+          animate="visible"
+          className="border-t border-border pt-6"
         >
           <div className="grid grid-cols-[1.2fr_auto] items-end gap-8 max-[800px]:grid-cols-1">
             <div>
@@ -269,7 +264,7 @@ export default function MarathonPlan() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t-2 border-border pt-6 max-[700px]:grid-cols-1">
+          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 max-[700px]:grid-cols-1">
             <div>
               <p className="metric text-2xl text-foreground">
                 {stats.done}
@@ -290,8 +285,8 @@ export default function MarathonPlan() {
           </div>
         </motion.article>
 
-        <motion.div variants={fadeUp}>
-          <h3 className="border-b-2 border-border pb-2.5 text-[1.1875rem]">Four phases</h3>
+        <motion.div variants={fadeUp} initial="hidden" animate="visible">
+          <h3 className="border-b border-border pb-2.5 text-[1.1875rem]">Four phases</h3>
           <ol className="rule-grid mt-5 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
             {planPhases.map((phase) => {
               const active = phase.id === thisWeek.phase;
@@ -334,7 +329,9 @@ export default function MarathonPlan() {
 
         <motion.article
           variants={fadeUp}
-          className={`border-t-2 pt-6 ${weekComplete ? "border-accent" : "border-foreground"}`}
+          initial="hidden"
+          animate="visible"
+          className={`border-t pt-6 ${weekComplete ? "border-accent" : "border-foreground"}`}
         >
           <div className="flex flex-wrap items-center gap-2.5">
             <PhaseBadge phase={thisWeek.phase} />
@@ -344,7 +341,7 @@ export default function MarathonPlan() {
             {thisWeek.runKm != null && (
               <span className="tag tag-outline">~{thisWeek.runKm} km planned</span>
             )}
-            {weekComplete && <span className="tag tag-accent">Week complete ✓</span>}
+            {weekComplete && <span className="tag tag-accent">Week complete</span>}
           </div>
           <div className="mt-4">
             <h3 className="text-[1.625rem]">This week</h3>
@@ -373,8 +370,8 @@ export default function MarathonPlan() {
           </p>
         </motion.article>
 
-        <motion.div variants={fadeUp}>
-          <h3 className="border-b-2 border-border pb-2.5 text-[1.1875rem]">All 19 weeks</h3>
+        <motion.div variants={fadeUp} initial="hidden" animate="visible">
+          <h3 className="border-b border-border pb-2.5 text-[1.1875rem]">All 19 weeks</h3>
           <ul className="mt-2">
             {planWeeks.map((week) => {
               const open = openWeek === week.week;
@@ -387,7 +384,7 @@ export default function MarathonPlan() {
               return (
                 <li
                   key={week.week}
-                  className={`border-b-2 border-border ${complete ? "bg-accent-100/60" : ""}`}
+                  className={`border-b border-border ${complete ? "bg-accent-100/60" : ""}`}
                 >
                   <button
                     type="button"
@@ -443,7 +440,6 @@ export default function MarathonPlan() {
             })}
           </ul>
         </motion.div>
-      </div>
-    </Section>
+    </div>
   );
 }
