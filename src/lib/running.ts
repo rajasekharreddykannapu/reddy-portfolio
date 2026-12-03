@@ -11,16 +11,22 @@ import { profile } from "@/lib/resume";
 export const runningProfile = {
   brand: "Running",
   name: profile.name,
-  kicker: "Running journal",
-  headline: "Road to Mumbai.",
+  kicker: "Endurance",
+  headline: "Built one mile at a time.",
   intro:
     "I started running in early 2026. Since then I’ve gone from park loops to a full marathon, and I’m training for Tata Mumbai Marathon on 17 Jan 2027.",
   stravaUrl: "https://www.strava.com/athletes/202080481",
   since: "Logging since Jan 2026",
   /** Strava activity id for hero route art when runs.json is populated. */
   heroRunId: "20811748125",
-  /** Primary editorial photograph on the journal hub. */
+  /** Primary editorial photograph on the hub. */
   heroPhoto: "nmdc-finish.jpg",
+  heroPhotos: [
+    "nmdc-finish.jpg",
+    "nmdc-celebrate.jpg",
+    "monsoon-stride.jpg",
+    "monsoon-finish.jpg",
+  ] as const,
 };
 
 /** Official chip vs GPS moving time for display. */

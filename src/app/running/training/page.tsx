@@ -21,9 +21,9 @@ export default function TrainingPage() {
       <PageHeader
         kicker="Training"
         title="Road to Mumbai"
-        intro={`${tmmPlan.race.name} on ${tmmPlan.race.dateLabel}. Goal ${tmmPlan.race.goalTime}. Sessions below match against my Strava activities.`}
+        intro={`${tmmPlan.race.name} on ${tmmPlan.race.dateLabel}. Goal ${tmmPlan.race.goalTime}. Sessions below clear only when a matching Strava activity syncs.`}
       />
-      <div className="rj-shell pb-16 pt-2">
+      <div className="ra-shell pb-16 pt-2">
         <MarathonPlan />
       </div>
     </main>

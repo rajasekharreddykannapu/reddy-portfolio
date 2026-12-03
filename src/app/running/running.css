@@ -1,105 +1,101 @@
-/* Scoped Tracksmith-inspired running journal.
-   Only applies under .running-journal so the rest of the site is untouched. */
+/* Scoped endurance athlete design system — only under .running-athlete */
 
-.running-journal {
-  --rj-bg: #f7f6f1;
-  --rj-ink: #181818;
-  --rj-muted: #6b6b66;
-  --rj-line: rgba(24, 24, 24, 0.14);
-  --rj-line-strong: rgba(24, 24, 24, 0.28);
-  --rj-accent: #b74420;
-  --rj-accent-soft: rgba(183, 68, 32, 0.1);
-  --rj-surface: #efeee8;
-  --rj-max: 1080px;
+.running-athlete {
+  --ra-bg: #0a0c0e;
+  --ra-surface: #15191d;
+  --ra-surface-2: #1b2127;
+  --ra-ink: #f4f6f5;
+  --ra-muted: #8b949e;
+  --ra-line: rgba(244, 246, 245, 0.08);
+  --ra-line-strong: rgba(244, 246, 245, 0.16);
+  --ra-accent: #c6f83e;
+  --ra-accent-ink: #0a0c0e;
+  --ra-accent-soft: rgba(198, 248, 62, 0.12);
+  --ra-max: 1120px;
 
-  /* Remap global tokens so nested running components inherit the journal look. */
-  --background: var(--rj-bg);
-  --foreground: var(--rj-ink);
-  --muted: var(--rj-muted);
-  --border: var(--rj-line);
-  --border-strong: var(--rj-line-strong);
-  --accent: var(--rj-accent);
-  --accent-2: #9a3a1b;
-  --accent-foreground: #ffffff;
-  --accent-muted: var(--rj-accent-soft);
-  --surface: var(--rj-surface);
-  --surface-2: #e8e7e1;
-  --neutral-200: #e8e7e1;
-  --neutral-300: #d6d5cf;
-  --neutral-400: #b0afa8;
-  --neutral-500: #8a8982;
-  --neutral-600: #6b6b66;
-  --neutral-700: #4a4a46;
-  --neutral-800: #2e2e2b;
-  --accent-100: #f6ebe6;
-  --accent-200: #edd5c8;
-  --accent-300: #e0b49e;
-  --accent-400: #d07a55;
-  --accent-500: #b74420;
-  --accent-600: #9a3a1b;
-  --accent-700: #8f3418;
-  --accent-800: #6e2812;
-  --accent-900: #4c1b0c;
+  /* Remap global tokens so nested MarathonPlan / shared chrome inherit. */
+  --background: var(--ra-bg);
+  --foreground: var(--ra-ink);
+  --muted: var(--ra-muted);
+  --border: var(--ra-line);
+  --border-strong: var(--ra-line-strong);
+  --accent: var(--ra-accent);
+  --accent-2: #a8d934;
+  --accent-foreground: var(--ra-accent-ink);
+  --accent-muted: var(--ra-accent-soft);
+  --surface: var(--ra-surface);
+  --surface-2: var(--ra-surface-2);
+  --neutral-200: #2a3138;
+  --neutral-300: #3a434c;
+  --neutral-400: #5c6670;
+  --neutral-500: #8b949e;
+  --neutral-600: #a8b0b8;
+  --neutral-700: #c9d0d6;
+  --neutral-800: #e6eaed;
+  --accent-100: #243016;
+  --accent-200: #354a1c;
+  --accent-300: #5a7a28;
+  --accent-400: #8fbf32;
+  --accent-500: #c6f83e;
+  --accent-600: #a8d934;
+  --accent-700: #c6f83e;
+  --accent-800: #d4ff6a;
+  --accent-900: #eaffb0;
 
-  background: var(--rj-bg);
-  color: var(--rj-ink);
-  font-family: var(--font-rj-body), system-ui, sans-serif;
-  color-scheme: light;
+  background: var(--ra-bg);
+  color: var(--ra-ink);
+  font-family: var(--font-ra-body), system-ui, sans-serif;
+  color-scheme: dark;
 }
 
-.running-journal ::selection {
-  background: var(--rj-accent);
-  color: #fff;
+.running-athlete ::selection {
+  background: var(--ra-accent);
+  color: var(--ra-accent-ink);
 }
 
-.running-journal a {
+.running-athlete a {
   color: inherit;
 }
 
-.running-journal h1,
-.running-journal h2,
-.running-journal h3,
-.running-journal .rj-display {
-  font-family: var(--font-rj-display), system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.running-athlete h1,
+.running-athlete h2,
+.running-athlete h3,
+.running-athlete .ra-display {
+  font-family: var(--font-ra-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.rj-shell {
+.ra-shell {
   width: 100%;
-  max-width: var(--rj-max);
+  max-width: var(--ra-max);
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
 
 @media (min-width: 640px) {
-  .rj-shell {
+  .ra-shell {
     padding-inline: 2rem;
   }
 }
 
-.rj-kicker {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--rj-muted);
-}
-
-.rj-rule {
-  border: 0;
-  border-top: 1px solid var(--rj-line);
-}
-
-.rj-metric {
-  font-family: var(--font-rj-display), system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+.ra-kicker {
+  font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ra-muted);
 }
 
-.rj-link {
+.ra-metric {
+  font-family: var(--font-ra-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.ra-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -107,87 +103,120 @@
   transition: text-decoration-color 0.18s ease, color 0.18s ease;
 }
 
-.rj-link:hover {
-  color: var(--rj-accent);
-  text-decoration-color: var(--rj-accent);
+.ra-link:hover {
+  color: var(--ra-accent);
+  text-decoration-color: var(--ra-accent);
 }
 
-.rj-btn {
+.ra-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--rj-ink);
-  background: var(--rj-ink);
-  color: var(--rj-bg);
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--ra-accent);
+  background: var(--ra-accent);
+  color: var(--ra-accent-ink);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.02em;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.rj-btn:hover {
-  background: var(--rj-accent);
-  border-color: var(--rj-accent);
-  color: #fff;
-}
-
-.rj-btn-ghost {
+.ra-btn:hover {
   background: transparent;
-  color: var(--rj-ink);
+  color: var(--ra-accent);
 }
 
-.rj-btn-ghost:hover {
-  background: var(--rj-accent-soft);
-  border-color: var(--rj-accent);
-  color: var(--rj-accent);
+.ra-btn-ghost {
+  background: transparent;
+  border-color: var(--ra-line-strong);
+  color: var(--ra-ink);
 }
 
-.rj-tag {
+.ra-btn-ghost:hover {
+  border-color: var(--ra-accent);
+  color: var(--ra-accent);
+  background: var(--ra-accent-soft);
+}
+
+.ra-tag {
   display: inline-flex;
   align-items: center;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--rj-muted);
+  color: var(--ra-muted);
 }
 
-.rj-tag-accent {
-  color: var(--rj-accent);
+.ra-tag-accent {
+  color: var(--ra-accent);
 }
 
-.rj-heat {
+.ra-panel {
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-line);
+}
+
+.ra-heat {
   border-radius: 2px;
-  background: var(--rj-surface);
+  background: var(--ra-surface-2);
 }
 
-.rj-heat-1 {
-  background: color-mix(in srgb, var(--rj-accent) 22%, var(--rj-surface));
+.ra-heat-1 {
+  background: color-mix(in srgb, var(--ra-accent) 22%, var(--ra-surface-2));
 }
-.rj-heat-2 {
-  background: color-mix(in srgb, var(--rj-accent) 42%, var(--rj-surface));
+.ra-heat-2 {
+  background: color-mix(in srgb, var(--ra-accent) 42%, var(--ra-surface-2));
 }
-.rj-heat-3 {
-  background: color-mix(in srgb, var(--rj-accent) 68%, var(--rj-surface));
+.ra-heat-3 {
+  background: color-mix(in srgb, var(--ra-accent) 68%, var(--ra-surface-2));
 }
-.rj-heat-4 {
-  background: var(--rj-accent);
+.ra-heat-4 {
+  background: var(--ra-accent);
 }
 
-.rj-bar {
+.ra-bar {
   transition: height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rj-bar,
-  .rj-link,
-  .rj-btn {
-    transition: none;
+.ra-reveal {
+  animation: ra-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ra-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* Keep nested site chrome out of the dark-theme token bleed. */
-.running-journal .vt-header {
-  view-transition-name: running-header;
+@media (prefers-reduced-motion: reduce) {
+  .ra-bar,
+  .ra-link,
+  .ra-btn,
+  .ra-reveal {
+    transition: none;
+    animation: none;
+  }
+}
+
+.running-athlete .btn-primary {
+  background: var(--ra-accent);
+  color: var(--ra-accent-ink);
+  border-color: var(--ra-accent);
+}
+
+.running-athlete .btn-ghost:hover {
+  border-color: var(--ra-accent);
+  color: var(--ra-accent);
+}
+
+.running-athlete .tag-accent {
+  background: var(--ra-accent-soft);
+  color: var(--ra-accent);
 }

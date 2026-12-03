@@ -13,29 +13,37 @@ function parse(value: string) {
   };
 }
 
+/** Count-up that SSR/hydrates with the real value first (SEO + no empty HTML). */
 export default function Counter({ value, className = "" }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
   const parsed = useMemo(() => parse(value), [value]);
-  const [display, setDisplay] = useState<number | string>(() => (parsed ? 0 : value));
+  const [display, setDisplay] = useState<number | string>(() =>
+    parsed ? parsed.target : value,
+  );
   const started = useRef(false);
 
   useEffect(() => {
     if (!parsed || !inView || started.current) return;
     started.current = true;
 
-    if (reduce) {
-      queueMicrotask(() => setDisplay(parsed.target));
-      return;
-    }
+    if (reduce) return;
 
-    const controls = animate(0, parsed.target, {
-      duration: 1.1,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    let controls: { stop: () => void } | undefined;
+    const frame = requestAnimationFrame(() => {
+      setDisplay(0);
+      controls = animate(0, parsed.target, {
+        duration: 1.1,
+        ease: [0.16, 1, 0.3, 1],
+        onUpdate: (latest) => setDisplay(Math.round(latest)),
+      });
     });
-    return () => controls.stop();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      controls?.stop();
+    };
   }, [inView, reduce, parsed]);
 
   if (!parsed) {

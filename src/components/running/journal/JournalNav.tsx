@@ -6,10 +6,11 @@ import { useState } from "react";
 
 const links = [
   { href: "/running", label: "Overview", exact: true },
-  { href: "/running/races", label: "Races" },
   { href: "/running/training", label: "Training" },
+  { href: "/running/races", label: "Races" },
   { href: "/running/activities", label: "Activities" },
-  { href: "/running/journal", label: "Journal" },
+  { href: "/running/journey", label: "Journey" },
+  { href: "/running/gallery", label: "Gallery" },
   { href: "/running/gear", label: "Gear" },
 ];
 
@@ -21,26 +22,26 @@ export default function JournalNav() {
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--rj-line)] bg-[var(--rj-bg)]">
-      <div className="rj-shell flex items-center justify-between gap-4 py-3.5">
+    <header className="sticky top-0 z-40 border-b border-[var(--ra-line)] bg-[var(--ra-bg)]">
+      <div className="ra-shell flex items-center justify-between gap-4 py-3.5">
         <div className="flex min-w-0 items-center gap-4">
-          <Link href="/" className="rj-link shrink-0 text-sm text-[var(--rj-muted)]">
+          <Link href="/" className="ra-link shrink-0 text-sm text-[var(--ra-muted)]">
             ← RRK
           </Link>
-          <Link href="/running" className="rj-display text-[1.05rem] tracking-[-0.03em]">
+          <Link href="/running" className="ra-display text-[1.1rem] tracking-[-0.03em]">
             Running
           </Link>
         </div>
 
-        <nav aria-label="Running journal" className="hidden items-center gap-5 text-[13px] md:flex">
+        <nav aria-label="Running" className="hidden items-center gap-4 text-[13px] lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={`transition-colors ${
                 isActive(link.href, link.exact)
-                  ? "text-[var(--rj-accent)]"
-                  : "text-[var(--rj-muted)] hover:text-[var(--rj-ink)]"
+                  ? "text-[var(--ra-accent)]"
+                  : "text-[var(--ra-muted)] hover:text-[var(--ra-ink)]"
               }`}
             >
               {link.label}
@@ -50,9 +51,9 @@ export default function JournalNav() {
 
         <button
           type="button"
-          className="md:hidden border border-[var(--rj-line-strong)] px-3 py-1.5 text-xs uppercase tracking-[0.12em]"
+          className="border border-[var(--ra-line-strong)] px-3 py-1.5 text-xs uppercase tracking-[0.12em] lg:hidden"
           aria-expanded={open}
-          aria-controls="rj-mobile-nav"
+          aria-controls="ra-mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Close" : "Menu"}
@@ -60,15 +61,15 @@ export default function JournalNav() {
       </div>
 
       {open ? (
-        <div id="rj-mobile-nav" className="border-t border-[var(--rj-line)] md:hidden">
-          <nav aria-label="Running journal mobile" className="rj-shell flex flex-col py-2">
+        <div id="ra-mobile-nav" className="border-t border-[var(--ra-line)] lg:hidden">
+          <nav aria-label="Running mobile" className="ra-shell flex flex-col py-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`border-t border-[var(--rj-line)] py-3 text-sm first:border-t-0 ${
-                  isActive(link.href, link.exact) ? "text-[var(--rj-accent)]" : "text-[var(--rj-ink)]"
+                className={`border-t border-[var(--ra-line)] py-3 text-sm first:border-t-0 ${
+                  isActive(link.href, link.exact) ? "text-[var(--ra-accent)]" : "text-[var(--ra-ink)]"
                 }`}
               >
                 {link.label}

@@ -43,19 +43,19 @@ export default function GearPage() {
         title="Shoe rotation"
         intro={`${total} km across ${shoes.length} pairs, counted from Strava gear tags.`}
       />
-      <div className="rj-shell py-10 sm:py-14">
-        <ul className="divide-y divide-[var(--rj-line)] border-y border-[var(--rj-line)]">
+      <div className="ra-shell py-10 sm:py-14">
+        <ul className="divide-y divide-[var(--ra-line)] border-y border-[var(--ra-line)]">
           {shoes.map((shoe) => (
             <li
               key={shoe.model}
               className="grid grid-cols-[1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[10rem_1fr_auto]"
             >
-              <p className="rj-kicker">{shoe.name}</p>
+              <p className="ra-kicker">{shoe.name}</p>
               <div>
                 <h2 className="text-xl">{shoe.model}</h2>
-                <p className="mt-1 text-sm text-[var(--rj-muted)]">{shoe.role}</p>
+                <p className="mt-1 text-sm text-[var(--ra-muted)]">{shoe.role}</p>
               </div>
-              <p className="rj-metric text-2xl text-[var(--rj-accent)]">{shoe.liveKm} km</p>
+              <p className="ra-metric text-2xl text-[var(--ra-accent)]">{shoe.liveKm} km</p>
             </li>
           ))}
         </ul>

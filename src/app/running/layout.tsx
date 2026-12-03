@@ -1,27 +1,35 @@
-import { Barlow_Condensed, Inter } from "next/font/google";
-import JournalNav from "@/components/running/journal/JournalNav";
-import JournalFooter from "@/components/running/journal/JournalFooter";
+import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import AthleteNav from "@/components/running/journal/JournalNav";
+import AthleteFooter from "@/components/running/journal/JournalFooter";
 import "./running.css";
 
-const barlow = Barlow_Condensed({
+const display = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-rj-display",
+  weight: ["600", "700"],
+  variable: "--font-ra-display",
 });
 
-const inter = Inter({
+const body = Inter({
   subsets: ["latin"],
-  variable: "--font-rj-body",
+  variable: "--font-ra-body",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ra-mono",
 });
 
 export default function RunningLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`running-journal ${barlow.variable} ${inter.variable} flex min-h-full flex-col`}>
-      <JournalNav />
+    <div
+      className={`running-athlete ${display.variable} ${body.variable} ${mono.variable} flex min-h-full flex-col`}
+    >
+      <AthleteNav />
       <div id="content" className="flex-1">
         {children}
       </div>
-      <JournalFooter />
+      <AthleteFooter />
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default function PersonalBests() {
       : null,
     half
       ? {
-          label: "Half marathon",
+          label: "Half",
           ...raceTimeLabel(half),
           note: `${half.name} · ${half.date}`,
         }
@@ -47,7 +47,7 @@ export default function PersonalBests() {
       : null,
     longest
       ? {
-          label: "Longest run",
+          label: "Longest",
           time: `${fmtKm(longest.distance)} km`,
           source: "gps" as const,
           note: `${longest.name} · ${fmtDay(longest.date)}`,
@@ -61,25 +61,20 @@ export default function PersonalBests() {
   }[];
 
   return (
-    <section className="rj-shell border-b border-[var(--rj-line)] py-12 sm:py-16">
-      <p className="rj-kicker">Personal bests</p>
-      <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.5rem)]">PBs</h2>
-      <ul className="mt-10 divide-y divide-[var(--rj-line)] border-y border-[var(--rj-line)]">
+    <section className="ra-shell border-b border-[var(--ra-line)] py-12 sm:py-16">
+      <p className="ra-kicker">Records</p>
+      <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">Personal bests</h2>
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
-          <li
-            key={item.label}
-            className="grid grid-cols-[1fr_auto] items-baseline gap-4 py-5 sm:grid-cols-[160px_1fr_auto]"
-          >
-            <p className="text-sm font-medium uppercase tracking-[0.08em] text-[var(--rj-muted)]">
-              {item.label}
+          <li key={item.label} className="ra-panel p-5 sm:p-6">
+            <p className="ra-kicker">{item.label}</p>
+            <p className="ra-metric mt-3 text-[clamp(1.75rem,3vw,2.4rem)] leading-none text-[var(--ra-accent)]">
+              {item.time}
             </p>
-            <div className="col-span-2 sm:col-span-1 sm:col-start-2">
-              <p className="text-sm text-[var(--rj-muted)]">{item.note}</p>
-              <p className="rj-tag mt-1">
-                {item.source === "chip" ? "Official chip" : "GPS moving time"}
-              </p>
-            </div>
-            <p className="rj-metric text-3xl text-[var(--rj-accent)] sm:text-4xl">{item.time}</p>
+            <p className="ra-tag mt-3">
+              {item.source === "chip" ? "Official chip" : "GPS moving time"}
+            </p>
+            <p className="mt-2 text-sm text-[var(--ra-muted)]">{item.note}</p>
           </li>
         ))}
       </ul>

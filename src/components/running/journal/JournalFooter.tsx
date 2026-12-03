@@ -12,8 +12,8 @@ const socials = [
 
 export default function JournalFooter() {
   return (
-    <footer className="mt-auto border-t border-[var(--rj-line)]">
-      <div className="rj-shell flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-[var(--rj-muted)]">
+    <footer className="mt-auto border-t border-[var(--ra-line)]">
+      <div className="ra-shell flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-[var(--ra-muted)]">
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
@@ -22,14 +22,14 @@ export default function JournalFooter() {
             <a
               key={s.label}
               href={s.href}
-              className="rj-link"
+              className="ra-link"
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel={s.href.startsWith("http") ? "me noreferrer" : undefined}
             >
               {s.label}
             </a>
           ))}
-          <Link href="/" className="rj-link">
+          <Link href="/" className="ra-link">
             Portfolio
           </Link>
         </nav>

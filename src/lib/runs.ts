@@ -136,13 +136,19 @@ export function groupByMonth(list: Run[]): RunMonth[] {
 }
 
 /** Month-by-month distance (km) from live Strava data, chronological. */
-export function monthlyDistanceKm(list: Run[] = runsOnly): { key: string; label: string; km: number; longestKm: number }[] {
+export function monthlyDistanceKm(
+  list: Run[] = runsOnly,
+  now = new Date(),
+): { key: string; label: string; km: number; longestKm: number; complete: boolean }[] {
   const months = groupByMonth(list).slice().reverse();
+  const currentKey = kolkataDateISO(now).slice(0, 7);
   return months.map((m) => ({
     key: m.key,
     label: `${MONTHS[Number(m.key.split("-")[1]) - 1].slice(0, 3)} '${m.key.slice(2, 4)}`,
     km: Math.round(m.distanceKm),
     longestKm: Math.round(Math.max(...m.runs.map((r) => r.distance / 1000), 0) * 10) / 10,
+    /** Current Asia/Kolkata month is still in progress. */
+    complete: m.key < currentKey,
   }));
 }
 

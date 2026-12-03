@@ -5,10 +5,11 @@ import JournalIntro from "@/components/running/journal/JournalIntro";
 import LifetimeStats from "@/components/running/journal/LifetimeStats";
 import TrainingBlock from "@/components/running/journal/TrainingBlock";
 import PersonalBests from "@/components/running/journal/PersonalBests";
-import FeaturedRaces from "@/components/running/journal/FeaturedRaces";
 import MileageHeat from "@/components/running/journal/MileageHeat";
-import LatestActivities from "@/components/running/journal/LatestActivities";
 import UpcomingRaces from "@/components/running/journal/UpcomingRaces";
+import LatestActivities from "@/components/running/journal/LatestActivities";
+import FeaturedRaces from "@/components/running/journal/FeaturedRaces";
+import SectionLinks from "@/components/running/journal/SectionLinks";
 
 export const metadata: Metadata = {
   title: "Running",
@@ -37,10 +38,11 @@ export default function RunningPage() {
       <LifetimeStats />
       <TrainingBlock />
       <PersonalBests />
-      <FeaturedRaces />
       <MileageHeat />
-      <LatestActivities />
       <UpcomingRaces />
+      <LatestActivities />
+      <FeaturedRaces />
+      <SectionLinks />
     </main>
   );
 }

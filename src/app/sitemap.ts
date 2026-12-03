@@ -36,16 +36,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${siteUrl}/running/journal`,
+      url: `${siteUrl}/running/journey`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: `${siteUrl}/running/gallery`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
       url: `${siteUrl}/running/gear`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: `${siteUrl}/running/journal`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.2,
     },
     {
       url: `${siteUrl}/learning`,
