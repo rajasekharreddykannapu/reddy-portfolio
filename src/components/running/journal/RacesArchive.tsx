@@ -76,23 +76,28 @@ export default function RacesArchive() {
                     {race.story}
                   </p>
                 ) : null}
-                <div className="mt-4 flex flex-wrap gap-4 text-sm">
-                  {race.resultUrl ? (
-                    <a href={race.resultUrl} target="_blank" rel="noreferrer" className="ra-link">
-                      Official result
-                    </a>
-                  ) : null}
-                  {race.runId ? (
-                    <a
-                      href={`https://www.strava.com/activities/${race.runId}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ra-link"
-                    >
-                      Strava
-                    </a>
-                  ) : null}
-                </div>
+                  <div className="mt-4 flex flex-wrap gap-4 text-sm">
+                    {race.resultUrl ? (
+                      <a href={race.resultUrl} target="_blank" rel="noreferrer" className="ra-link">
+                        Official result
+                      </a>
+                    ) : null}
+                    {race.certificateUrl ? (
+                      <a href={race.certificateUrl} target="_blank" rel="noreferrer" className="ra-link">
+                        Certificate
+                      </a>
+                    ) : null}
+                    {race.runId ? (
+                      <a
+                        href={`https://www.strava.com/activities/${race.runId}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ra-link"
+                      >
+                        Strava
+                      </a>
+                    ) : null}
+                  </div>
               </div>
               <div className="text-left lg:text-right">
                 <p className="ra-metric text-3xl text-[var(--ra-accent)]">{time}</p>

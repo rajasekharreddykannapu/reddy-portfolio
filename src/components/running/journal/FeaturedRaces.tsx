@@ -68,6 +68,11 @@ export default function FeaturedRaces() {
                       Official result
                     </a>
                   ) : null}
+                  {race.certificateUrl ? (
+                    <a href={race.certificateUrl} target="_blank" rel="noreferrer" className="ra-link">
+                      Certificate
+                    </a>
+                  ) : null}
                   {race.runId ? (
                     <a
                       href={`https://www.strava.com/activities/${race.runId}`}

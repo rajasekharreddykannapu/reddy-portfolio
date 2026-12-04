@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 };
 
 const gallery = [
+  { src: "hitec-finish.jpg", caption: "Hitec finish" },
+  { src: "hitec-mid.jpg", caption: "Hitec mid-race" },
+  { src: "hitec-course.jpg", caption: "Hitec on course" },
   { src: "nmdc-finish.jpg", caption: "NMDC finish" },
   { src: "nmdc-medal.jpg", caption: "NMDC medal" },
   { src: "nmdc-celebrate.jpg", caption: "After NMDC" },

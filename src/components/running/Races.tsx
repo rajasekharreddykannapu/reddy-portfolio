@@ -38,7 +38,7 @@ export default function Races() {
       <div className="grid grid-cols-[220px_1fr] gap-10 border-b border-border py-18 max-[900px]:grid-cols-1">
         <SectionHeading
           index="04"
-          intro="From a first 10K bib to a full marathon in one season — 47:10 10K, halves through 1:42:35 chip, then 42.5 km in 4:14:27."
+          intro="From a first 10K bib to a full marathon in one season — 47:10 10K, halves through 1:42:35 chip, then Hitec in 4:16:38 chip."
         >
           Breakthrough
         </SectionHeading>

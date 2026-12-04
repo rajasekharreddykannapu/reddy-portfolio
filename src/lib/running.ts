@@ -22,10 +22,10 @@ export const runningProfile = {
   /** Primary editorial photograph on the hub. */
   heroPhoto: "nmdc-finish.jpg",
   heroPhotos: [
+    "hitec-finish.jpg",
     "nmdc-finish.jpg",
-    "nmdc-celebrate.jpg",
+    "hitec-mid.jpg",
     "monsoon-stride.jpg",
-    "monsoon-finish.jpg",
   ] as const,
 };
 
@@ -51,7 +51,7 @@ export const runStats: RunStat[] = [
 export type RunRecord = { value: string; label: string; note: string };
 
 export const records: RunRecord[] = [
-  { value: "4:14:27", label: "Marathon", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
+  { value: "4:16:38", label: "Marathon", note: "Hyderabad Hitec Marathon · 1 Nov 2026 · chip" },
   { value: "1:42:35", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026 · chip" },
   { value: "47:10", label: "10K", note: "Run for Nature · 6 Sep 2026" },
   { value: "42.5 km", label: "Longest run", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
@@ -232,8 +232,8 @@ export const timeline: TimelineEntry[] = [
     kind: "present",
     title: "First full marathon — Hitec",
     detail:
-      "Hyderabad Hitec Marathon: 42.5 km in 4:14:27. From park-loop walks in January to marathon distance before the year was out.",
-    stat: "42.5 km · 4:14:27",
+      "Hyderabad Hitec Marathon: 4:16:38 chip (Strava GPS 4:14:27). From park-loop walks in January to marathon distance before the year was out.",
+    stat: "42.2 km · 4:16:38 chip",
   },
 ];
 
@@ -279,6 +279,8 @@ export type Race = {
   photos?: string[];
   /** Official chip-time / results page when available. */
   resultUrl?: string;
+  /** Downloadable race certificate in public/running/certificates/. */
+  certificateUrl?: string;
   /** External event photo gallery (e.g. Memzo finish-line album). */
   eventGallery?: {
     url: string;
@@ -408,11 +410,17 @@ export const races: Race[] = [
     name: "Hyderabad Hitec Marathon",
     distance: "Full marathon",
     time: "4:14:27",
+    chipTime: "4:16:38",
     note: "First full marathon",
     featured: true,
     story:
-      "42.5 km in 4:14:27 on Strava — first full marathon. From a body that couldn't finish a park loop in January to 42K before the year was out.",
+      "First full marathon — 4:16:38 chip (bib 40536). Strava logged 4:14:27 moving time for 42.5 km. From a body that couldn't finish a park loop in January to the Hitec finish before the year was out.",
     runId: "20811748125",
+    coverPhoto: "hitec-finish.jpg",
+    photos: ["hitec-finish.jpg", "hitec-mid.jpg", "hitec-course.jpg"],
+    resultUrl:
+      "https://www.mysamay.in/race/results/c6acc89a-9536-4a23-bb3f-41edffff79ac/40536/c5e47f2f-51f2-452d-ab17-5b777cb55fa9",
+    certificateUrl: "/running/certificates/hitec-marathon-2026.pdf",
   },
   {
     date: "22 Nov 2026",
@@ -543,8 +551,8 @@ export const engineBeats: EngineBeat[] = [
     date: "1 Nov 2026",
     title: "Hitec full marathon",
     detail:
-      "42.5 km in 4:14:27 — first full marathon, logged end-to-end on Strava.",
-    stat: "42.5 km · 4:14:27",
+      "4:16:38 chip — first full marathon. Strava GPS moving time was 4:14:27.",
+    stat: "4:16:38 chip",
   },
 ];
 
@@ -623,10 +631,10 @@ export const featuredRunHighlights: FeaturedRunHighlight[] = [
   {
     title: "Hyderabad Hitec Marathon",
     date: "1 Nov 2026",
-    distance: "42.5 km",
-    finishTime: "4:14:27",
-    pace: "5:59",
-    note: "First full marathon",
+    distance: "42.2 km",
+    finishTime: "4:16:38",
+    pace: "6:05",
+    note: "First full marathon · chip",
     runId: "20811748125",
   },
 ];
@@ -722,7 +730,7 @@ export const goals: Goal[] = [
   {
     title: "Finish the Procam Slam at TMM",
     detail:
-      "Tata Steel Kolkata 25K on 20 Dec, then Tata Mumbai Marathon on 17 Jan 2027 to close the Slam. Goal Sub-3:30 — Hitec debut was 4:14:27.",
+      "Tata Steel Kolkata 25K on 20 Dec, then Tata Mumbai Marathon on 17 Jan 2027 to close the Slam. Goal Sub-3:30 — Hitec debut was 4:16:38 chip.",
   },
   {
     title: "Half marathon under 1:40",
