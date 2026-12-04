@@ -1,20 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { races, raceTimeLabel } from "@/lib/running";
+import { homepageFeaturedRaces, raceTimeLabel } from "@/lib/running";
 import { photoSrc } from "@/lib/runs";
 
 export default function FeaturedRaces() {
-  const stories = races
-    .filter((r) => (r.photos?.length || r.coverPhoto) && r.story)
-    .slice()
-    .reverse();
+  const stories = [...homepageFeaturedRaces].reverse();
 
   return (
     <section className="ra-shell border-b border-[var(--ra-line)] py-12 sm:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="ra-kicker">Stories</p>
-          <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">Race days on film</h2>
+          <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">Vedanta & Hitec</h2>
         </div>
         <Link href="/running/races" className="ra-link text-sm">
           Race archive →
@@ -43,9 +40,7 @@ export default function FeaturedRaces() {
                     className="object-cover"
                   />
                 </figure>
-              ) : (
-                <div className="aspect-[4/3] bg-[var(--ra-surface)]" />
-              )}
+              ) : null}
               <div>
                 <p className="ra-kicker">
                   {race.date} · {race.distance}

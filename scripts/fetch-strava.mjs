@@ -359,7 +359,18 @@ async function main() {
   runs.sort((a, b) => (a.date < b.date ? 1 : -1));
 
   fs.writeFileSync(OUT, `${JSON.stringify(runs, null, 2)}\n`, "utf8");
+  const metaOut = path.join(path.dirname(OUT), "strava-meta.json");
+  fs.writeFileSync(
+    metaOut,
+    `${JSON.stringify(
+      { syncedAt: new Date().toISOString(), source: "Strava activities export", count: runs.length },
+      null,
+      2,
+    )}\n`,
+    "utf8",
+  );
   console.log(`Wrote ${runs.length} activities → ${path.relative(ROOT, OUT)}`);
+  console.log(`Wrote sync meta → ${path.relative(ROOT, metaOut)}`);
 }
 
 main().catch((err) => {

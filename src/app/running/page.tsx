@@ -5,6 +5,7 @@ import JournalIntro from "@/components/running/journal/JournalIntro";
 import LifetimeStats from "@/components/running/journal/LifetimeStats";
 import TrainingBlock from "@/components/running/journal/TrainingBlock";
 import PersonalBests from "@/components/running/journal/PersonalBests";
+import RaceProgression from "@/components/running/journal/RaceProgression";
 import MileageHeat from "@/components/running/journal/MileageHeat";
 import UpcomingRaces from "@/components/running/journal/UpcomingRaces";
 import LatestActivities from "@/components/running/journal/LatestActivities";
@@ -38,10 +39,11 @@ export default function RunningPage() {
       <LifetimeStats />
       <TrainingBlock />
       <PersonalBests />
+      <FeaturedRaces />
+      <RaceProgression />
       <MileageHeat />
       <UpcomingRaces />
       <LatestActivities />
-      <FeaturedRaces />
       <SectionLinks />
     </main>
   );

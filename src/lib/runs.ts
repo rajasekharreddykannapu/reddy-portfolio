@@ -10,6 +10,7 @@
 import runsData from "@/data/runs.json";
 import runPhotos from "@/data/run-photos.json";
 import runVideosData from "@/data/run-videos.json";
+import stravaMeta from "@/data/strava-meta.json";
 import { parseRunVideos, type RunVideo } from "@/lib/run-videos";
 import { races, raceTimeLabel } from "@/lib/running";
 
@@ -327,10 +328,11 @@ export function headlineStats(list: Run[] = runsOnly): HeadlineStat[] {
     {
       value: `${elev.toLocaleString("en-US")} m`,
       label: "Elevation climbed",
-      hint: "Cumulative gain",
+      hint: "From Strava elevation",
     },
   ];
 }
+
 
 /** Day-level training consistency for heatmap (runs only, authentic dates). */
 export function activityHeatmap(
@@ -574,4 +576,22 @@ export function fmtTimeOfDay(iso: string): string {
 /** Latest five run activities, newest first. */
 export function latestRuns(limit = 5, list: Run[] = runsOnly): Run[] {
   return [...list].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit);
+}
+
+/** Last successful Strava sync timestamp (written by scripts/fetch-strava.mjs). */
+export function stravaSyncedAt(): string | null {
+  const raw = (stravaMeta as { syncedAt?: string }).syncedAt;
+  return raw || null;
+}
+
+export function formatStravaSyncedAt(iso: string | null = stravaSyncedAt()): string | null {
+  if (!iso) return null;
+  return new Date(iso).toLocaleString("en-GB", {
+    timeZone: KOLKATA_TZ,
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }

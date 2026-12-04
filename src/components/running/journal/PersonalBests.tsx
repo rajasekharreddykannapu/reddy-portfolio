@@ -1,56 +1,45 @@
-import { races, raceTimeLabel } from "@/lib/running";
+import { personalBests } from "@/lib/running";
 import { longestRun, fmtDay, fmtKm } from "@/lib/runs";
 
-function bestByDistance(test: (distance: string) => boolean) {
-  const list = races.filter((r) => test(r.distance));
-  if (list.length === 0) return null;
-  return list.reduce((best, race) => {
-    const a = raceTimeLabel(best);
-    const b = raceTimeLabel(race);
-    const toSec = (t: string) => {
-      const p = t.split(":").map(Number);
-      if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
-      if (p.length === 2) return p[0] * 60 + p[1];
-      return Infinity;
-    };
-    return toSec(b.time) < toSec(a.time) ? race : best;
-  });
-}
-
 export default function PersonalBests() {
-  const marathon = bestByDistance((d) => /full marathon/i.test(d));
-  const half = bestByDistance((d) => /half/i.test(d));
-  const ten = bestByDistance((d) => /^10K$/i.test(d.trim()));
+  const pbs = personalBests();
   const longest = longestRun();
 
   const items = [
-    marathon
+    pbs.marathon
       ? {
           label: "Marathon",
-          ...raceTimeLabel(marathon),
-          note: `${marathon.name} · ${marathon.date}`,
+          time: pbs.marathon.time,
+          source: pbs.marathon.source,
+          note: `${pbs.marathon.race.name} · ${pbs.marathon.race.date}`,
+          measure: pbs.marathon.source === "chip" ? "Official chip" : "GPS moving time",
         }
       : null,
-    half
+    pbs.half
       ? {
           label: "Half",
-          ...raceTimeLabel(half),
-          note: `${half.name} · ${half.date}`,
+          time: pbs.half.time,
+          source: pbs.half.source,
+          note: `${pbs.half.race.name} · ${pbs.half.race.date}`,
+          measure: pbs.half.source === "chip" ? "Official chip" : "GPS moving time",
         }
       : null,
-    ten
+    pbs.tenK
       ? {
           label: "10K",
-          ...raceTimeLabel(ten),
-          note: `${ten.name} · ${ten.date}`,
+          time: pbs.tenK.time,
+          source: pbs.tenK.source,
+          note: `${pbs.tenK.race.name} · ${pbs.tenK.race.date}`,
+          measure: pbs.tenK.source === "chip" ? "Official chip" : "GPS moving time",
         }
       : null,
     longest
       ? {
-          label: "Longest",
+          label: "Longest run",
           time: `${fmtKm(longest.distance)} km`,
           source: "gps" as const,
           note: `${longest.name} · ${fmtDay(longest.date)}`,
+          measure: "GPS distance",
         }
       : null,
   ].filter(Boolean) as {
@@ -58,12 +47,17 @@ export default function PersonalBests() {
     time: string;
     source: "chip" | "gps";
     note: string;
+    measure: string;
   }[];
 
   return (
     <section className="ra-shell border-b border-[var(--ra-line)] py-12 sm:py-16">
       <p className="ra-kicker">Records</p>
       <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">Personal bests</h2>
+      <p className="mt-3 max-w-[48ch] text-sm text-[var(--ra-muted)]">
+        Race PBs use official chip times when available. Marathon chip is 4:16:38; Strava GPS moving
+        time for that day was 4:14:27.
+      </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <li key={item.label} className="ra-panel p-5 sm:p-6">
@@ -71,9 +65,7 @@ export default function PersonalBests() {
             <p className="ra-metric mt-3 text-[clamp(1.75rem,3vw,2.4rem)] leading-none text-[var(--ra-accent)]">
               {item.time}
             </p>
-            <p className="ra-tag mt-3">
-              {item.source === "chip" ? "Official chip" : "GPS moving time"}
-            </p>
+            <p className="ra-tag mt-3">{item.measure}</p>
             <p className="mt-2 text-sm text-[var(--ra-muted)]">{item.note}</p>
           </li>
         ))}

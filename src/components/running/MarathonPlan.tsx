@@ -6,10 +6,15 @@ import { fadeUp } from "@/lib/motion";
 import { runs } from "@/lib/runs";
 import {
   buildStravaPlanHits,
+  planDayDate,
   planProgressStats,
   sessionKey,
+  sessionStatus,
+  weekMileageCompare,
   type PlanMatch,
+  type SessionStatus,
 } from "@/lib/plan-strava-match";
+import { runsOnly } from "@/lib/runs";
 import {
   tmmPlan,
   planPhases,
@@ -17,7 +22,6 @@ import {
   currentPlanWeek,
   daysForWeek,
   planDayLabels,
-  sessionKindLabel,
   todayPlanDay,
   type PlanWeek,
   type PlanSession,
@@ -66,10 +70,19 @@ function matchHint(match: PlanMatch | undefined): string | null {
   return parts.join(" · ");
 }
 
+const statusCopy: Record<SessionStatus, string> = {
+  matched: "Matched",
+  rescheduled: "Rescheduled",
+  missed: "Missed",
+  upcoming: "Upcoming",
+  today: "Today",
+};
+
 function SessionCard({
   day,
   session,
   match,
+  isoDate,
   isToday = false,
   compact = false,
   showDayLabel = true,
@@ -77,6 +90,7 @@ function SessionCard({
   day: PlanDayKey;
   session: PlanSession;
   match?: PlanMatch;
+  isoDate: string;
   isToday?: boolean;
   compact?: boolean;
   showDayLabel?: boolean;
@@ -84,30 +98,24 @@ function SessionCard({
   const done = Boolean(match?.done);
   const isRace = session.kind === "race";
   const hint = matchHint(match);
-  const statusLabel = done
-    ? session.kind === "rest"
-      ? "Rest day"
-      : match?.shifted
-        ? "Moved"
-        : "Matched"
-    : isToday
-      ? "Today"
-      : sessionKindLabel[session.kind];
+  const status = sessionStatus(match, isoDate);
+  const statusLabel =
+    done && session.kind === "rest" ? "Rest kept" : statusCopy[status];
 
   return (
     <article
-      aria-label={`${planDayLabels[day]}: ${session.title}. ${done ? "Completed" : "Pending Strava match"}`}
+      aria-label={`${planDayLabels[day]}: ${session.title}. ${statusLabel}`}
       className={`relative flex h-full flex-col border-2 p-3 ${
         done
           ? "border-accent/45 bg-accent-100 text-neutral-700"
           : `${kindClass[session.kind]} bg-background`
       } ${isRace && !done ? "bg-accent/5" : ""} ${
         isToday && !done ? "border-accent" : ""
-      } ${compact ? "p-2.5" : ""}`}
+      } ${status === "missed" ? "opacity-70" : ""} ${compact ? "p-2.5" : ""}`}
     >
       {done && (
         <span
-          className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center border-2 border-accent bg-accent text-[11px] font-bold text-white"
+          className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center border-2 border-accent bg-accent text-[11px] font-bold text-accent-foreground"
           aria-hidden
         >
           ✓
@@ -167,18 +175,19 @@ function SessionCard({
 function DayColumn({
   day,
   sessions,
-  weekNum,
+  week,
   isToday,
   matchFor,
   compact = false,
 }: {
   day: PlanDayKey;
   sessions: PlanSession[];
-  weekNum: number;
+  week: PlanWeek;
   isToday: boolean;
   matchFor: (week: number, day: PlanDayKey, index: number) => PlanMatch | undefined;
   compact?: boolean;
 }) {
+  const isoDate = planDayDate(week, day);
   return (
     <li className="flex min-h-[8.5rem] flex-col gap-2">
       {sessions.map((session, index) => (
@@ -186,7 +195,8 @@ function DayColumn({
           key={`${day}-${index}`}
           day={day}
           session={session}
-          match={matchFor(weekNum, day, index)}
+          match={matchFor(week.week, day, index)}
+          isoDate={isoDate}
           isToday={isToday}
           compact={compact}
           showDayLabel={index === 0}
@@ -201,13 +211,22 @@ export default function MarathonPlan() {
   const today = useMemo(() => todayPlanDay(), []);
   const hits = useMemo(() => buildStravaPlanHits(runs), []);
   const stats = useMemo(() => planProgressStats(hits), [hits]);
-  const [openWeek, setOpenWeek] = useState<number | null>(thisWeek.week);
+  const mileage = useMemo(() => weekMileageCompare(thisWeek, runsOnly), [thisWeek]);
+  // Keep accordion closed by default — current week is shown once above.
+  const [openWeek, setOpenWeek] = useState<number | null>(null);
   const days = daysForWeek(thisWeek);
   const phaseMeta = planPhases.find((p) => p.id === thisWeek.phase);
-  const weekStats = stats.perWeek[thisWeek.week] ?? { done: 0, total: 7 };
-  const weekPct = weekStats.total
-    ? Math.round((weekStats.done / weekStats.total) * 100)
-    : 0;
+  const weekStats = stats.perWeek[thisWeek.week] ?? {
+    done: 0,
+    total: 7,
+    dueDone: 0,
+    dueTotal: 0,
+  };
+  const weekPct = weekStats.dueTotal
+    ? Math.round((weekStats.dueDone / weekStats.dueTotal) * 100)
+    : weekStats.total
+      ? Math.round((weekStats.done / weekStats.total) * 100)
+      : 0;
   const weekComplete = weekStats.done === weekStats.total;
   const matchFor = (week: number, day: PlanDayKey, index: number) =>
     hits[sessionKey(week, day, index)];
@@ -264,25 +283,34 @@ export default function MarathonPlan() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 max-[700px]:grid-cols-1">
+          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-4">
             <div>
               <p className="metric text-2xl text-foreground">
-                {stats.done}
-                <span className="text-neutral-500">/{stats.total}</span>
-              </p>
-              <p className="kicker mt-1">Sessions matched</p>
-            </div>
-            <div>
-              <p className="metric text-2xl text-foreground">
-                {stats.weeksComplete}
+                {stats.weeksElapsed}
                 <span className="text-neutral-500">/{stats.weeksTotal}</span>
               </p>
-              <p className="kicker mt-1">Weeks cleared</p>
+              <p className="kicker mt-1">Weeks elapsed</p>
             </div>
             <div>
-              <ProgressBar pct={stats.pct} label="Plan progress" />
+              <p className="metric text-2xl text-foreground">
+                {stats.dueDone}
+                <span className="text-neutral-500">/{stats.dueTotal}</span>
+              </p>
+              <p className="kicker mt-1">Sessions due done</p>
+            </div>
+            <div>
+              <p className="metric text-2xl text-accent">{stats.adherencePct}%</p>
+              <p className="kicker mt-1">Adherence to date</p>
+            </div>
+            <div>
+              <p className="metric text-2xl text-foreground">{stats.runAdherencePct}%</p>
+              <p className="kicker mt-1">Run adherence</p>
             </div>
           </div>
+          <p className="kicker mt-4 text-neutral-600">
+            Adherence uses sessions due through today. Run adherence excludes strength. Whole-plan
+            match rate including future sessions is {stats.pct}%.
+          </p>
         </motion.article>
 
         <motion.div variants={fadeUp} initial="hidden" animate="visible">
@@ -338,9 +366,9 @@ export default function MarathonPlan() {
             <span className="tag tag-outline">
               Week {thisWeek.week} · {thisWeek.label}
             </span>
-            {thisWeek.runKm != null && (
-              <span className="tag tag-outline">~{thisWeek.runKm} km planned</span>
-            )}
+            <span className="tag tag-outline">
+              {mileage.actualKm}/{mileage.plannedKm} km run
+            </span>
             {weekComplete && <span className="tag tag-accent">Week complete</span>}
           </div>
           <div className="mt-4">
@@ -350,7 +378,7 @@ export default function MarathonPlan() {
 
           <ProgressBar
             pct={weekPct}
-            label={`${weekStats.done} of ${weekStats.total} matched`}
+            label={`${weekStats.dueDone} of ${weekStats.dueTotal || weekStats.total} due sessions matched`}
           />
 
           <ul className="mt-6 grid grid-cols-7 gap-2 max-[1100px]:grid-cols-4 max-[700px]:grid-cols-2">
@@ -359,14 +387,15 @@ export default function MarathonPlan() {
                 key={day}
                 day={day}
                 sessions={sessions}
-                weekNum={thisWeek.week}
+                week={thisWeek}
                 isToday={day === today}
                 matchFor={matchFor}
               />
             ))}
           </ul>
           <p className="kicker mt-4 text-neutral-600">
-            Double days stack in one column. Rest clears only with no training that day; sessions can still match ±1 day if you shuffle.
+            Status: matched, rescheduled (±1 day), missed, upcoming, or today. Mileage is planned run
+            km vs Strava runs in the week — strength does not affect run adherence.
           </p>
         </motion.article>
 
@@ -376,10 +405,19 @@ export default function MarathonPlan() {
             {planWeeks.map((week) => {
               const open = openWeek === week.week;
               const weekDays = daysForWeek(week);
-              const ws = stats.perWeek[week.week] ?? { done: 0, total: 7 };
+              const ws = stats.perWeek[week.week] ?? {
+                done: 0,
+                total: 7,
+                dueDone: 0,
+                dueTotal: 0,
+              };
               const complete = ws.done === ws.total;
               const isNow = week.week === thisWeek.week;
-              const rowPct = ws.total ? Math.round((ws.done / ws.total) * 100) : 0;
+              const rowPct = ws.dueTotal
+                ? Math.round((ws.dueDone / ws.dueTotal) * 100)
+                : ws.total
+                  ? Math.round((ws.done / ws.total) * 100)
+                  : 0;
 
               return (
                 <li
@@ -427,7 +465,7 @@ export default function MarathonPlan() {
                           key={day}
                           day={day}
                           sessions={sessions}
-                          weekNum={week.week}
+                          week={week}
                           isToday={isNow && day === today}
                           matchFor={matchFor}
                           compact

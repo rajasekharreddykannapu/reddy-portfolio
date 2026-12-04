@@ -193,32 +193,144 @@ export function buildStravaPlanHits(runs: Run[], now = new Date()): StravaPlanHi
   return hits;
 }
 
-export function planProgressStats(hits: StravaPlanHits) {
+function isRunSession(session: PlanSession): boolean {
+  return (
+    session.kind === "easy" ||
+    session.kind === "intervals" ||
+    session.kind === "tempo" ||
+    session.kind === "hills" ||
+    session.kind === "long" ||
+    session.kind === "race"
+  );
+}
+
+export function planProgressStats(hits: StravaPlanHits, now = new Date()) {
+  const today = todayIso(now);
   let total = 0;
   let done = 0;
+  let dueTotal = 0;
+  let dueDone = 0;
+  let runDueTotal = 0;
+  let runDueDone = 0;
+  let strengthDueTotal = 0;
+  let strengthDueDone = 0;
   let weeksComplete = 0;
-  const perWeek: Record<number, { done: number; total: number }> = {};
+  let weeksElapsed = 0;
+  const perWeek: Record<
+    number,
+    { done: number; total: number; dueDone: number; dueTotal: number }
+  > = {};
 
   for (const week of planWeeks) {
     const refs = sessionsForWeek(week);
     let wDone = 0;
-    for (const { day, index } of refs) {
+    let wDueDone = 0;
+    let wDueTotal = 0;
+    const weekEnd = planDayDate(week, "sun");
+    if (weekEnd < today) weeksElapsed += 1;
+    else if (week.start <= today) weeksElapsed += 1;
+
+    for (const { day, index, session } of refs) {
       total += 1;
-      if (hits[sessionKey(week.week, day, index)]?.done) {
+      const key = sessionKey(week.week, day, index);
+      const matched = Boolean(hits[key]?.done);
+      if (matched) {
         done += 1;
         wDone += 1;
       }
+
+      const iso = planDayDate(week, day);
+      if (iso > today) continue;
+
+      dueTotal += 1;
+      wDueTotal += 1;
+      if (matched) {
+        dueDone += 1;
+        wDueDone += 1;
+      }
+
+      if (isRunSession(session)) {
+        runDueTotal += 1;
+        if (matched) runDueDone += 1;
+      } else if (session.kind === "strength") {
+        strengthDueTotal += 1;
+        if (matched) strengthDueDone += 1;
+      }
     }
-    perWeek[week.week] = { done: wDone, total: refs.length };
+
+    perWeek[week.week] = {
+      done: wDone,
+      total: refs.length,
+      dueDone: wDueDone,
+      dueTotal: wDueTotal,
+    };
     if (wDone === refs.length) weeksComplete += 1;
   }
+
+  const adherencePct = dueTotal === 0 ? 0 : Math.round((dueDone / dueTotal) * 100);
+  const runAdherencePct =
+    runDueTotal === 0 ? 0 : Math.round((runDueDone / runDueTotal) * 100);
 
   return {
     done,
     total,
+    /** Whole-plan match rate including future sessions (legacy). */
     pct: total === 0 ? 0 : Math.round((done / total) * 100),
+    /** Sessions due through today only. */
+    dueDone,
+    dueTotal,
+    adherencePct,
+    runDueDone,
+    runDueTotal,
+    runAdherencePct,
+    strengthDueDone,
+    strengthDueTotal,
     weeksComplete,
+    weeksElapsed,
     weeksTotal: planWeeks.length,
     perWeek,
   };
+}
+
+/** Planned run km vs actual Strava run km inside a plan week (Mon–Sun). */
+export function weekMileageCompare(week: PlanWeek, runs: Run[]) {
+  let plannedKm = 0;
+  for (const { session } of sessionsForWeek(week)) {
+    if (!isRunSession(session)) continue;
+    const km = plannedKmFromSession(session);
+    if (km != null) plannedKm += km;
+  }
+
+  const start = week.start;
+  const end = planDayDate(week, "sun");
+  let actualKm = 0;
+  for (const run of runs) {
+    if (!isRunSport(run.sport)) continue;
+    const day = run.date.slice(0, 10);
+    if (day < start || day > end) continue;
+    actualKm += run.distance / 1000;
+  }
+
+  return {
+    plannedKm: Math.round(plannedKm * 10) / 10,
+    actualKm: Math.round(actualKm * 10) / 10,
+  };
+}
+
+function plannedKmFromSession(session: PlanSession): number | null {
+  return plannedKm(session);
+}
+
+export type SessionStatus = "matched" | "rescheduled" | "missed" | "upcoming" | "today";
+
+export function sessionStatus(
+  match: PlanMatch | undefined,
+  isoDate: string,
+  now = new Date(),
+): SessionStatus {
+  const today = todayIso(now);
+  if (match?.done) return match.shifted ? "rescheduled" : "matched";
+  if (isoDate > today) return "upcoming";
+  if (isoDate === today) return "today";
+  return "missed";
 }

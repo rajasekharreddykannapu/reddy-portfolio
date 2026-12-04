@@ -1,19 +1,29 @@
 import Link from "next/link";
-import { runs } from "@/lib/runs";
+import { runs, runsOnly } from "@/lib/runs";
 import {
   currentPlanWeek,
   daysUntilRace,
   planPhases,
   tmmPlan,
 } from "@/lib/tmm-plan";
-import { buildStravaPlanHits, planProgressStats } from "@/lib/plan-strava-match";
+import {
+  buildStravaPlanHits,
+  planProgressStats,
+  weekMileageCompare,
+} from "@/lib/plan-strava-match";
 
 export default function TrainingBlock() {
   const week = currentPlanWeek();
   const daysLeft = daysUntilRace();
   const hits = buildStravaPlanHits(runs);
   const progress = planProgressStats(hits);
-  const weekProgress = progress.perWeek[week.week] ?? { done: 0, total: 0 };
+  const weekProgress = progress.perWeek[week.week] ?? {
+    done: 0,
+    total: 0,
+    dueDone: 0,
+    dueTotal: 0,
+  };
+  const mileage = weekMileageCompare(week, runsOnly);
   const phase = planPhases.find((p) => p.id === week.phase);
 
   return (
@@ -36,28 +46,33 @@ export default function TrainingBlock() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <Metric
-            label="Countdown"
-            value={String(daysLeft)}
-            hint="days to race"
-            accent
-          />
+          <Metric label="Race countdown" value={String(daysLeft)} hint="days to TMM" accent />
           <Metric label="Goal" value={tmmPlan.race.goalTime} hint={tmmPlan.race.goalPace} />
           <Metric
-            label="This week"
+            label="Plan week"
             value={`${week.week}/${tmmPlan.totalWeeks}`}
-            hint={`${phase?.label ?? week.phase} · ${week.focus}`}
+            hint={`${phase?.label ?? week.phase} · week ${progress.weeksElapsed} elapsed`}
           />
           <Metric
-            label="Week adherence"
-            value={`${weekProgress.done}/${weekProgress.total}`}
-            hint={`sessions matched · plan ${progress.pct}% overall`}
+            label="Adherence to date"
+            value={`${progress.adherencePct}%`}
+            hint={`${progress.dueDone}/${progress.dueTotal} due sessions · run ${progress.runAdherencePct}%`}
+          />
+          <Metric
+            label="This week"
+            value={`${weekProgress.dueDone}/${weekProgress.dueTotal || weekProgress.total}`}
+            hint={week.focus}
+          />
+          <Metric
+            label="Week mileage"
+            value={`${mileage.actualKm}/${mileage.plannedKm}`}
+            hint="actual / planned run km"
           />
         </div>
       </div>
       <p className="mt-4 text-xs text-[var(--ra-muted)]">
-        Adherence counts Strava-matched sessions against the plan calendar — planned work vs completed
-        work, not the same number.
+        Adherence is sessions due through today only. Run adherence ignores strength sessions.
+        Mileage compares planned run distance with Strava runs in the same week.
       </p>
     </section>
   );
@@ -78,7 +93,7 @@ function Metric({
     <div className="ra-panel p-5 sm:p-6">
       <p className="ra-kicker">{label}</p>
       <p
-        className={`ra-metric mt-3 text-[clamp(1.6rem,3vw,2.35rem)] leading-none ${
+        className={`ra-metric mt-3 text-[clamp(1.35rem,2.6vw,2rem)] leading-none ${
           accent ? "text-[var(--ra-accent)]" : ""
         }`}
       >

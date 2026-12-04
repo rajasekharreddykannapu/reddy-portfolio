@@ -11,21 +11,21 @@ import { profile } from "@/lib/resume";
 export const runningProfile = {
   brand: "Running",
   name: profile.name,
-  kicker: "Endurance",
+  kicker: "Running",
   headline: "Built one mile at a time.",
   intro:
-    "I started running in early 2026. Since then I’ve gone from park loops to a full marathon, and I’m training for Tata Mumbai Marathon on 17 Jan 2027.",
+    "I started running in early 2026. I log most of my training on Strava, race when I can, and keep this page as a simple record of the work.",
   stravaUrl: "https://www.strava.com/athletes/202080481",
   since: "Logging since Jan 2026",
   /** Strava activity id for hero route art when runs.json is populated. */
   heroRunId: "20811748125",
   /** Primary editorial photograph on the hub. */
-  heroPhoto: "nmdc-finish.jpg",
+  heroPhoto: "vedanta-finish.jpg",
   heroPhotos: [
     "vedanta-finish.jpg",
     "hitec-finish.jpg",
     "vedanta-india-gate.jpg",
-    "nmdc-finish.jpg",
+    "hitec-mid.jpg",
   ] as const,
 };
 
@@ -38,23 +38,36 @@ export function raceTimeLabel(race: { chipTime?: string; time: string }): {
   return { time: race.time, source: "gps" };
 }
 
+export function parseRaceTimeSec(time: string): number {
+  const cleaned = time.replace(/^sub-?\s*/i, "").trim();
+  const parts = cleaned.split(":").map(Number);
+  if (parts.length === 3 && parts.every((n) => !Number.isNaN(n))) {
+    return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  }
+  if (parts.length === 2 && parts.every((n) => !Number.isNaN(n))) {
+    return parts[0] <= 12 ? parts[0] * 3600 + parts[1] * 60 : parts[0] * 60 + parts[1];
+  }
+  return Number.POSITIVE_INFINITY;
+}
+
 export type RunStat = { value: string; label: string; hint?: string };
 
 // Fallback only — the hero prefers live totals from runs.json (see headlineStats).
 export const runStats: RunStat[] = [
-  { value: "1409 km", label: "Distance run", hint: "Across 156 runs" },
-  { value: "156", label: "Runs logged", hint: "146 different days out" },
-  { value: "160 h", label: "Time on feet", hint: "~33 km every week" },
-  { value: "9,406 m", label: "Elevation climbed", hint: "≈ half of Everest" },
+  { value: "1409 km", label: "Distance run", hint: "Across 157 runs" },
+  { value: "157", label: "Runs logged", hint: "From Strava" },
+  { value: "160 h", label: "Time on feet", hint: "Moving time" },
+  { value: "9,406 m", label: "Elevation climbed", hint: "Cumulative gain" },
 ];
 
 export type RunRecord = { value: string; label: string; note: string };
 
+/** Fallback PBs — prefer `personalBests()` derived from `races`. */
 export const records: RunRecord[] = [
   { value: "4:16:38", label: "Marathon", note: "Hyderabad Hitec Marathon · 1 Nov 2026 · chip" },
   { value: "1:42:34", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026 · chip" },
-  { value: "47:10", label: "10K", note: "Run for Nature · 6 Sep 2026" },
-  { value: "42.5 km", label: "Longest run", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
+  { value: "47:10", label: "10K", note: "Run for Nature · 6 Sep 2026 · chip" },
+  { value: "42.5 km", label: "Longest run", note: "Hyderabad Hitec Marathon · 1 Nov 2026 · GPS distance" },
 ];
 
 // ── Origin chapter (day zero → first double digits) ─────────────────────────
@@ -224,16 +237,16 @@ export const timeline: TimelineEntry[] = [
     kind: "race",
     title: "Vedanta Delhi — half PB",
     detail:
-      "Vedanta Delhi Half Marathon: 1:42:34 chip (Strava GPS 1:44:13). New half personal best — clearer and faster than NMDC.",
-    stat: "21.1 km · 1:42:34 chip",
+      "Vedanta Delhi Half: 1:42:34 chip. Strava GPS was 1:44:13.",
+    stat: "1:42:34 chip",
   },
   {
     date: "1 Nov 2026",
     kind: "present",
     title: "First full marathon — Hitec",
     detail:
-      "Hyderabad Hitec Marathon: 4:16:38 chip (Strava GPS 4:14:27). From park-loop walks in January to marathon distance before the year was out.",
-    stat: "42.2 km · 4:16:38 chip",
+      "Hitec Marathon: 4:16:38 chip. Strava GPS moving time was 4:14:27 for 42.5 km.",
+    stat: "4:16:38 chip",
   },
 ];
 
@@ -333,7 +346,7 @@ export const races: Race[] = [
     time: "1:22:35",
     note: "Same pace as City Slam 10K",
     story:
-      "The City Slam 5:03/km, carried for sixteen kilometres in monsoon humidity at T-Works. Proof the half was not a one-off.",
+      "16.1 km in 1:22:35 at about 5:03/km at T-Works — same pace as the City Slam 10K, held longer.",
     runId: "19762807960",
     coverPhoto: "monsoon-finish.jpg",
     photos: ["monsoon-stride.jpg", "monsoon-finish.jpg", "monsoon-medals.jpg"],
@@ -348,7 +361,7 @@ export const races: Race[] = [
     note: "Sub-1:50 breakthrough",
     spotlight: true,
     story:
-      "Ten minutes off the first half — 1:49:01 chip in humid Hyderabad air. The sub-1:50 goal from the season plan, crossed at the 15th edition start line.",
+      "1:49:01 chip at the NMDC Hyderabad Half — first time under 1:50 on an official course.",
     runId: "19956634788",
     chipTime: "1:49:01",
     coverPhoto: "nmdc-finish.jpg",
@@ -369,8 +382,7 @@ export const races: Race[] = [
     distance: "10K",
     time: "47:10",
     note: "10K PB · sub-48",
-    story:
-      "Four minutes off City Slam — 47:10 chip at 4:43/km. The first sub-48 10K, and proof the half training had turned into real race-day speed.",
+    story: "47:10 chip for 10K — current 10K PB, about four minutes faster than City Slam.",
     runId: "20054628774",
     chipTime: "47:10",
   },
@@ -380,8 +392,7 @@ export const races: Race[] = [
     distance: "Half marathon",
     time: "1:46:12",
     note: "Faster than NMDC chip",
-    story:
-      "21.1 km in 1:46:12 on Strava — another autumn half that sat under the NMDC chip and kept the PB hunt honest.",
+    story: "1:46:12 GPS moving time — faster than the NMDC chip, still short of the later Delhi PB.",
     runId: "20344850070",
   },
   {
@@ -392,7 +403,7 @@ export const races: Race[] = [
     chipTime: "1:42:34",
     note: "Half marathon PB",
     story:
-      "1:42:34 net chip in Delhi (bib 5370) — new half personal best, well under the NMDC chip. Strava logged 1:44:13 for 21.4 km. 855th of 11,050.",
+      "Half PB: 1:42:34 net chip (bib 5370). Strava GPS was 1:44:13 for 21.4 km. Overall 855 of 11,050.",
     runId: "20628727991",
     coverPhoto: "vedanta-finish.jpg",
     photos: [
@@ -424,7 +435,7 @@ export const races: Race[] = [
     note: "First full marathon",
     featured: true,
     story:
-      "First full marathon — 4:16:38 chip (bib 40536). Strava logged 4:14:27 moving time for 42.5 km. From a body that couldn't finish a park loop in January to the Hitec finish before the year was out.",
+      "First full marathon. Official chip 4:16:38 (bib 40536); Strava GPS moving time 4:14:27 for 42.5 km. Chip is the race PB.",
     runId: "20811748125",
     coverPhoto: "hitec-finish.jpg",
     photos: ["hitec-finish.jpg", "hitec-mid.jpg", "hitec-course.jpg"],
@@ -438,8 +449,7 @@ export const races: Race[] = [
     distance: "Half marathon",
     time: "1:48:54",
     note: "Post-marathon half",
-    story:
-      "21.1 km in 1:48:54 — back on a half course two weeks after Hitec, holding form while the marathon legs recovered.",
+    story: "21.1 km in 1:48:54 GPS — two weeks after Hitec.",
     runId: "21078313214",
   },
 ];
@@ -447,6 +457,105 @@ export const races: Race[] = [
 export const featuredRace = races.find((r) => r.featured)!;
 export const spotlightRace = races.find((r) => r.spotlight);
 export const supportingRaces = races.filter((r) => !r.featured && !r.spotlight);
+
+/** Homepage race stories — Vedanta half PB and Hitec debut. */
+export const homepageFeaturedRaces = races.filter((r) =>
+  /Vedanta Delhi Half|Hyderabad Hitec Marathon/i.test(r.name),
+);
+
+function bestRace(test: (distance: string) => boolean): Race | null {
+  const list = races.filter((r) => test(r.distance));
+  if (list.length === 0) return null;
+  return list.reduce((best, race) =>
+    parseRaceTimeSec(raceTimeLabel(race).time) < parseRaceTimeSec(raceTimeLabel(best).time)
+      ? race
+      : best,
+  );
+}
+
+/** Single source of truth for race PBs (chip preferred via raceTimeLabel). */
+export function personalBests(): {
+  marathon: { race: Race; time: string; source: "chip" | "gps" } | null;
+  half: { race: Race; time: string; source: "chip" | "gps" } | null;
+  tenK: { race: Race; time: string; source: "chip" | "gps" } | null;
+} {
+  const wrap = (race: Race | null) =>
+    race ? { race, ...raceTimeLabel(race) } : null;
+  return {
+    marathon: wrap(bestRace((d) => /full marathon/i.test(d))),
+    half: wrap(bestRace((d) => /half/i.test(d))),
+    tenK: wrap(bestRace((d) => /^10K$/i.test(d.trim()))),
+  };
+}
+
+export type ProgressionPoint = {
+  date: string;
+  name: string;
+  time: string;
+  source: "chip" | "gps";
+  seconds: number;
+};
+
+/** Chronological race times for progression charts (excludes easy tune-ups). */
+export function raceProgression(kind: "half" | "10k"): ProgressionPoint[] {
+  const list = races.filter((r) => {
+    if (/easy effort/i.test(r.note ?? "")) return false;
+    if (kind === "half") return /half/i.test(r.distance);
+    return /^10K$/i.test(r.distance.trim());
+  });
+  return list
+    .map((r) => {
+      const { time, source } = raceTimeLabel(r);
+      return { date: r.date, name: r.name, time, source, seconds: parseRaceTimeSec(time) };
+    })
+    .sort((a, b) => parseRaceDateLabel(a.date) - parseRaceDateLabel(b.date));
+}
+
+const MONTH_INDEX: Record<string, string> = {
+  Jan: "01",
+  Feb: "02",
+  Mar: "03",
+  Apr: "04",
+  May: "05",
+  Jun: "06",
+  Jul: "07",
+  Aug: "08",
+  Sep: "09",
+  Oct: "10",
+  Nov: "11",
+  Dec: "12",
+};
+
+/** Parse editorial dates like "18 Oct 2026" or "1 Nov 2026" to epoch ms. */
+export function parseRaceDateLabel(label: string): number {
+  const m = label.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+  if (!m) return 0;
+  const month = MONTH_INDEX[m[2]];
+  if (!month) return 0;
+  return new Date(`${m[3]}-${month}-${m[1].padStart(2, "0")}T12:00:00+05:30`).getTime();
+}
+
+/** Days until an editorial date label, Asia/Kolkata calendar. */
+export function daysUntilDateLabel(label: string, now = new Date()): number {
+  const target = parseRaceDateLabel(label);
+  if (!target) return 0;
+  const todayLabel = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const today = new Date(`${todayLabel}T00:00:00+05:30`).getTime();
+  const raceDay = new Date(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(target)) + "T00:00:00+05:30",
+  ).getTime();
+  return Math.max(0, Math.round((raceDay - today) / 86400000));
+}
 
 /** Display-name overrides for Strava titles that need editorial cleanup. */
 export const runDisplayNames: Record<string, string> = {
@@ -740,14 +849,14 @@ export const goals: Goal[] = [
   {
     title: "Finish the Procam Slam at TMM",
     detail:
-      "Tata Steel Kolkata 25K on 20 Dec, then Tata Mumbai Marathon on 17 Jan 2027 to close the Slam. Goal Sub-3:30 — Hitec debut was 4:16:38 chip.",
+      "Kolkata 25K on 20 Dec, then Tata Mumbai Marathon on 17 Jan 2027. Goal Sub-3:30. Hitec chip was 4:16:38.",
   },
   {
     title: "Half marathon under 1:40",
-    detail: "Vedanta landed at 1:42:34 chip — next cut is holding that shape and shaving toward 1:40.",
+    detail: "Vedanta chip is 1:42:34. Next target is under 1:40.",
   },
   {
     title: "First 50K at Tata Ultra",
-    detail: "Lonavala on 21 Feb 2027 — step up from the marathon block into ultra distance.",
+    detail: "Lonavala on 21 Feb 2027.",
   },
 ];

@@ -24,17 +24,18 @@ export default function LatestActivities() {
         {list.map((run) => (
           <li
             key={run.id}
-            className="grid grid-cols-[1fr_auto] items-baseline gap-3 py-4 sm:grid-cols-[7rem_1fr_6rem_5rem]"
+            className="grid grid-cols-[1fr_auto] items-baseline gap-3 py-4 sm:grid-cols-[7rem_1fr_5.5rem_4.5rem_4rem]"
           >
             <p className="text-sm text-[var(--ra-muted)]">{fmtDay(run.date)}</p>
             <p className="font-medium sm:col-start-2">{displayNameForRun(run.id, run.name)}</p>
             <p className="ra-metric text-right sm:text-left">{fmtKm(run.distance)} km</p>
+            <p className="text-right text-sm text-[var(--ra-muted)]">{run.pace ? `${run.pace}/km` : "—"}</p>
             <p className="text-right text-sm text-[var(--ra-muted)]">{run.duration ?? "—"}</p>
           </li>
         ))}
       </ul>
       <p className="mt-4 text-xs text-[var(--ra-muted)]">
-        Times are GPS moving times from Strava. Private map locations are not shown.
+        Times and pace are GPS moving data from Strava. Private map locations are not shown.
       </p>
     </section>
   );
