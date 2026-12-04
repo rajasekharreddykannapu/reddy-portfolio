@@ -22,10 +22,10 @@ export const runningProfile = {
   /** Primary editorial photograph on the hub. */
   heroPhoto: "nmdc-finish.jpg",
   heroPhotos: [
+    "vedanta-finish.jpg",
     "hitec-finish.jpg",
+    "vedanta-india-gate.jpg",
     "nmdc-finish.jpg",
-    "hitec-mid.jpg",
-    "monsoon-stride.jpg",
   ] as const,
 };
 
@@ -52,7 +52,7 @@ export type RunRecord = { value: string; label: string; note: string };
 
 export const records: RunRecord[] = [
   { value: "4:16:38", label: "Marathon", note: "Hyderabad Hitec Marathon · 1 Nov 2026 · chip" },
-  { value: "1:42:35", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026 · chip" },
+  { value: "1:42:34", label: "Half marathon", note: "Vedanta Delhi Half · 18 Oct 2026 · chip" },
   { value: "47:10", label: "10K", note: "Run for Nature · 6 Sep 2026" },
   { value: "42.5 km", label: "Longest run", note: "Hyderabad Hitec Marathon · 1 Nov 2026" },
 ];
@@ -224,8 +224,8 @@ export const timeline: TimelineEntry[] = [
     kind: "race",
     title: "Vedanta Delhi — half PB",
     detail:
-      "Vedanta Delhi Half Marathon: 1:42:35 chip (Strava GPS 1:44:13). New half personal best — clearer and faster than NMDC.",
-    stat: "21.1 km · 1:42:35 chip",
+      "Vedanta Delhi Half Marathon: 1:42:34 chip (Strava GPS 1:44:13). New half personal best — clearer and faster than NMDC.",
+    stat: "21.1 km · 1:42:34 chip",
   },
   {
     date: "1 Nov 2026",
@@ -389,11 +389,21 @@ export const races: Race[] = [
     name: "Vedanta Delhi Half Marathon",
     distance: "Half marathon",
     time: "1:44:13",
-    chipTime: "1:42:35",
+    chipTime: "1:42:34",
     note: "Half marathon PB",
     story:
-      "1:42:35 chip in Delhi — new half personal best, well under the NMDC chip. Strava logged 1:44:13 for 21.4 km.",
+      "1:42:34 net chip in Delhi (bib 5370) — new half personal best, well under the NMDC chip. Strava logged 1:44:13 for 21.4 km. 855th of 11,050.",
     runId: "20628727991",
+    coverPhoto: "vedanta-finish.jpg",
+    photos: [
+      "vedanta-finish.jpg",
+      "vedanta-celebrate.jpg",
+      "vedanta-india-gate.jpg",
+      "vedanta-course.jpg",
+    ],
+    resultUrl:
+      "https://sportstimingsolutions.in/results?q=eyJlX25hbWUiOiJWZWRhbnRhIERlbGhpIEhhbGYgTWFyYXRob24gMjAyNiIsImVfaWQiOjk1MDc1LCJiaWJObyI6IjUzNzAifQ%3D%3D",
+    certificateUrl: "/running/certificates/vedanta-delhi-half-2026.pdf",
   },
   {
     date: "25 Oct 2026",
@@ -544,8 +554,8 @@ export const engineBeats: EngineBeat[] = [
     date: "18 Oct 2026",
     title: "Vedanta Delhi half",
     detail:
-      "1:42:35 chip — new half PB, well under the NMDC chip. Strava GPS was 1:44:13.",
-    stat: "1:42:35 chip",
+      "1:42:34 chip — new half PB, well under the NMDC chip. Strava GPS was 1:44:13.",
+    stat: "1:42:34 chip",
   },
   {
     date: "1 Nov 2026",
@@ -623,7 +633,7 @@ export const featuredRunHighlights: FeaturedRunHighlight[] = [
     title: "Vedanta Delhi Half",
     date: "18 Oct 2026",
     distance: "21.1 km",
-    finishTime: "1:42:35",
+    finishTime: "1:42:34",
     pace: "4:51",
     note: "Half marathon PB · chip",
     runId: "20628727991",
@@ -734,7 +744,7 @@ export const goals: Goal[] = [
   },
   {
     title: "Half marathon under 1:40",
-    detail: "Vedanta landed at 1:42:35 chip — next cut is holding that shape and shaving toward 1:40.",
+    detail: "Vedanta landed at 1:42:34 chip — next cut is holding that shape and shaving toward 1:40.",
   },
   {
     title: "First 50K at Tata Ultra",

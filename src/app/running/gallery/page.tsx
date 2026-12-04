@@ -16,6 +16,10 @@ export const metadata: Metadata = {
 };
 
 const gallery = [
+  { src: "vedanta-finish.jpg", caption: "Vedanta finish" },
+  { src: "vedanta-celebrate.jpg", caption: "Vedanta celebrate" },
+  { src: "vedanta-india-gate.jpg", caption: "Vedanta · India Gate" },
+  { src: "vedanta-course.jpg", caption: "Vedanta on course" },
   { src: "hitec-finish.jpg", caption: "Hitec finish" },
   { src: "hitec-mid.jpg", caption: "Hitec mid-race" },
   { src: "hitec-course.jpg", caption: "Hitec on course" },

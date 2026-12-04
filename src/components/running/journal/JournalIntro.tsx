@@ -4,10 +4,10 @@ import { runningProfile } from "@/lib/running";
 import { photoSrc } from "@/lib/runs";
 
 const captions = [
+  "Vedanta finish",
   "Hitec finish",
+  "Vedanta · India Gate",
   "NMDC finish",
-  "Hitec mid-race",
-  "Monsoon stride",
 ];
 
 export default function JournalIntro() {
