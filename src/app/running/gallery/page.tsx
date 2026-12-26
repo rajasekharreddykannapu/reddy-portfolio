@@ -16,6 +16,15 @@ export const metadata: Metadata = {
 };
 
 const gallery = [
+  { src: "kolkata-cover.jpg", caption: "Kolkata 25K" },
+  { src: "kolkata-celebrate.jpg", caption: "Kolkata celebrate" },
+  { src: "kolkata-stride.jpg", caption: "Kolkata stride" },
+  { src: "kolkata-course.jpg", caption: "Kolkata on course" },
+  { src: "kolkata-pack.jpg", caption: "Kolkata pack" },
+  { src: "godavari-course.jpg", caption: "Godavari on course" },
+  { src: "godavari-stride.jpg", caption: "Godavari stride" },
+  { src: "godavari-medal.jpg", caption: "Godavari medal" },
+  { src: "godavari-start.jpg", caption: "Godavari start" },
   { src: "vedanta-finish.jpg", caption: "Vedanta finish" },
   { src: "vedanta-celebrate.jpg", caption: "Vedanta celebrate" },
   { src: "vedanta-india-gate.jpg", caption: "Vedanta · India Gate" },

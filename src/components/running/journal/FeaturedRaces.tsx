@@ -11,7 +11,7 @@ export default function FeaturedRaces() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="ra-kicker">Stories</p>
-          <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">Vedanta & Hitec</h2>
+          <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">Recent race days</h2>
         </div>
         <Link href="/running/races" className="ra-link text-sm">
           Race archive →

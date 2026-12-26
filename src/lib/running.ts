@@ -248,6 +248,22 @@ export const timeline: TimelineEntry[] = [
       "Hitec Marathon: 4:16:38 chip. Strava GPS moving time was 4:14:27 for 42.5 km.",
     stat: "4:16:38 chip",
   },
+  {
+    date: "6 Dec 2026",
+    kind: "race",
+    title: "Godavari River Marathon",
+    detail:
+      "Second full marathon in Bhadrachalam. Official net time 4:37:31 (bib 42078), 30th of 63.",
+    stat: "4:37:31 chip",
+  },
+  {
+    date: "20 Dec 2026",
+    kind: "race",
+    title: "Tata Steel Kolkata 25K",
+    detail:
+      "Procam Slam 25K in Kolkata. Official chip 2:13:17 (bib 5412), 5:20/km. Overall 974.",
+    stat: "2:13:17 chip",
+  },
 ];
 
 // ── Month-by-month progression (fallback when runs.json is empty) ───────────
@@ -452,15 +468,56 @@ export const races: Race[] = [
     story: "21.1 km in 1:48:54 GPS — two weeks after Hitec.",
     runId: "21078313214",
   },
+  {
+    date: "6 Dec 2026",
+    name: "Godavari River Marathon",
+    distance: "Full marathon",
+    time: "4:37:31",
+    chipTime: "4:37:31",
+    note: "Second full marathon",
+    story:
+      "4:37:31 net chip in Bhadrachalam (bib 42078). Gross time 4:37:35. Overall 30 of 63. Hitec remains the marathon PB.",
+    coverPhoto: "godavari-course.jpg",
+    photos: [
+      "godavari-course.jpg",
+      "godavari-stride.jpg",
+      "godavari-medal.jpg",
+      "godavari-start.jpg",
+    ],
+    resultUrl:
+      "https://ifinish.in/myresultdetail/LjATY_O52vxseTWSyGDdBqo73DM93z4dCqfFmrAIJqcC0JL3sKxf7BVpIgfIwkmWPtPnmbda-rVVvU4skgn5IQ",
+  },
+  {
+    date: "20 Dec 2026",
+    name: "Tata Steel Kolkata 25K",
+    distance: "25 km",
+    time: "2:13:17",
+    chipTime: "2:13:17",
+    note: "Procam Slam checkpoint",
+    story:
+      "2:13:17 chip in Kolkata (bib 5412) at 5:20/km. Gun time 2:17:09. Overall 974. Next Procam race is Mumbai.",
+    coverPhoto: "kolkata-cover.jpg",
+    photos: [
+      "kolkata-cover.jpg",
+      "kolkata-celebrate.jpg",
+      "kolkata-stride.jpg",
+      "kolkata-course.jpg",
+      "kolkata-pack.jpg",
+    ],
+    resultUrl:
+      "https://sportstimingsolutions.in/results?q=eyJlX25hbWUiOiJUYXRhIFN0ZWVsIFdvcmxkIDI1SyBLb2xrYXRhIDIwMjYiLCJlX2lkIjo5NjI2NSwiYmliTm8iOiI1NDEyIn0%3D",
+  },
 ];
 
 export const featuredRace = races.find((r) => r.featured)!;
 export const spotlightRace = races.find((r) => r.spotlight);
 export const supportingRaces = races.filter((r) => !r.featured && !r.spotlight);
 
-/** Homepage race stories — Vedanta half PB and Hitec debut. */
+/** Homepage race stories — latest races with photos. */
 export const homepageFeaturedRaces = races.filter((r) =>
-  /Vedanta Delhi Half|Hyderabad Hitec Marathon/i.test(r.name),
+  /Vedanta Delhi Half|Hyderabad Hitec Marathon|Godavari River Marathon|Tata Steel Kolkata 25K/i.test(
+    r.name,
+  ),
 );
 
 function bestRace(test: (distance: string) => boolean): Race | null {
@@ -533,6 +590,27 @@ export function parseRaceDateLabel(label: string): number {
   const month = MONTH_INDEX[m[2]];
   if (!month) return 0;
   return new Date(`${m[3]}-${month}-${m[1].padStart(2, "0")}T12:00:00+05:30`).getTime();
+}
+
+/** Upcoming events still on or after today in Asia/Kolkata. */
+export function remainingUpcoming(now = new Date()): UpcomingEvent[] {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  return upcoming.filter((event) => {
+    const ms = parseRaceDateLabel(event.date);
+    if (!ms) return true;
+    const eventDay = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(ms));
+    return eventDay >= today;
+  });
 }
 
 /** Days until an editorial date label, Asia/Kolkata calendar. */
@@ -673,6 +751,18 @@ export const engineBeats: EngineBeat[] = [
       "4:16:38 chip — first full marathon. Strava GPS moving time was 4:14:27.",
     stat: "4:16:38 chip",
   },
+  {
+    date: "6 Dec 2026",
+    title: "Godavari River Marathon",
+    detail: "4:37:31 net chip — second full marathon. Overall 30 of 63.",
+    stat: "4:37:31 chip",
+  },
+  {
+    date: "20 Dec 2026",
+    title: "Tata Steel Kolkata 25K",
+    detail: "2:13:17 chip — Procam Slam 25K at 5:20/km.",
+    stat: "2:13:17 chip",
+  },
 ];
 
 /** Highlight cards for the training chapter when live run data is thin. */
@@ -756,6 +846,22 @@ export const featuredRunHighlights: FeaturedRunHighlight[] = [
     note: "First full marathon · chip",
     runId: "20811748125",
   },
+  {
+    title: "Godavari River Marathon",
+    date: "6 Dec 2026",
+    distance: "42.2 km",
+    finishTime: "4:37:31",
+    pace: "6:35",
+    note: "Second full · chip",
+  },
+  {
+    title: "Tata Steel Kolkata 25K",
+    date: "20 Dec 2026",
+    distance: "25 km",
+    finishTime: "2:13:17",
+    pace: "5:20",
+    note: "Procam Slam · chip",
+  },
 ];
 
 // Crafted hero route silhouette (no GPS required) — reads as a winding long run.
@@ -791,32 +897,12 @@ export type UpcomingEvent = {
 
 export const upcoming: UpcomingEvent[] = [
   {
-    date: "6 Dec 2026",
-    name: "Godavari River Marathon",
-    distance: "Full marathon",
-    location: "Bhadrachalam",
-    status: "registered",
-    chapter: "next",
-    note: "Second full — this weekend.",
-    url: "https://godavaririvermarathon.com/",
-  },
-  {
-    date: "20 Dec 2026",
-    name: "Tata Steel Kolkata 25K",
-    distance: "25 km",
-    location: "Kolkata",
-    status: "registered",
-    chapter: "build",
-    note: "Procam Slam checkpoint before Mumbai.",
-    url: "https://tatasteelworld25k.procam.in/",
-  },
-  {
     date: "3 Jan 2027",
     name: "Hyderabad City Slam Winter Run",
     distance: "Half marathon",
     location: "Hyderabad",
     status: "registered",
-    chapter: "build",
+    chapter: "next",
     note: "Winter Slam — closing the Summer → Monsoon → Winter set.",
     url: "https://thehigh5tribe.com/hyderabad-city-slam/",
   },
@@ -849,7 +935,7 @@ export const goals: Goal[] = [
   {
     title: "Finish the Procam Slam at TMM",
     detail:
-      "Kolkata 25K on 20 Dec, then Tata Mumbai Marathon on 17 Jan 2027. Goal Sub-3:30. Hitec chip was 4:16:38.",
+      "Kolkata 25K chip was 2:13:17. Next is Tata Mumbai Marathon on 17 Jan 2027. Goal Sub-3:30.",
   },
   {
     title: "Half marathon under 1:40",

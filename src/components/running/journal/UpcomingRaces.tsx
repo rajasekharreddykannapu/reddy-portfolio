@@ -1,8 +1,9 @@
-import { daysUntilDateLabel, upcoming } from "@/lib/running";
+import { daysUntilDateLabel, remainingUpcoming } from "@/lib/running";
 
 export default function UpcomingRaces() {
-  if (upcoming.length === 0) return null;
-  const list = upcoming.slice(0, 5);
+  const remaining = remainingUpcoming();
+  if (remaining.length === 0) return null;
+  const list = remaining.slice(0, 5);
   const next = list[0];
   const days = daysUntilDateLabel(next.date);
 
